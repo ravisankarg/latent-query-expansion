@@ -1,4 +1,9 @@
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+// Pages serves the CSV as a file. Keep the embedded copy for offline use.
+if (window.location?.hostname.endsWith('.github.io')) {
+  const link=$('a[download="LQE_benchmark.csv"]');
+  link.href='./LQE_benchmark.csv';
+}
 const {methods,samples,notes}=JSON.parse($('#payload').textContent);
 const roundLabel=r=>r==='Baseline'?'Baseline':r;
 const num=(x,d=3)=>x==null?'—':x.toFixed(d);
