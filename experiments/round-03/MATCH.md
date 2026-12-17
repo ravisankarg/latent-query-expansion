@@ -1,0 +1,5 @@
+# Additional check after the main comparison
+
+This diagnostic tests for ranking information in the learned components while controlling for dense score. It does not change any retrieval list or choose any threshold. For every judged positive at DIFF ranks 16–120, take the nearest strictly higher-scoring and strictly lower-scoring document without a positive judgment in the same window. Require each cosine gap to be no more than 0.005. Use both neighbors so the DIFF ordering always wins exactly one comparison. Unjudged documents may contain unlabeled positives.
+
+Score before joining labels, using the sparse signal alone averaged over dictionary initializations and the five possible bottom slots, without the DIFF prior. Award one for a win and half for a tie. Average across the two neighbors, across positives for each eligible query, then equally across the corpora. Report query-bootstrap intervals and paired coverage minus linear differences. These are conditional diagnostics, never retrieval scores.
