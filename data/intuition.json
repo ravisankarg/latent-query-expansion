@@ -1,0 +1,158 @@
+{
+  "MiniLM": [
+    "Measure what the frozen encoder retrieves on its own.",
+    "Rank documents by cosine similarity to the original query."
+  ],
+  "Rocchio": [
+    "The top hits may clarify the intended topic.",
+    "Add half the mean of five hits, then normalize."
+  ],
+  "DIFF": [
+    "Consistent feedback should steer the query more strongly.",
+    "Fit a bounded rotation from five weighted feedback vectors."
+  ],
+  "Spectral gate": [
+    "Common corpus directions can drown out specific matches.",
+    "Require both corrected queries to support one swap within 6°."
+  ],
+  "Spectral open": [
+    "Test how far suppressing common directions shifts retrieval.",
+    "Average two corrected directions without limiting swaps."
+  ],
+  "Local filter": [
+    "Lower ranks may reveal shared background features.",
+    "Filter with two groups from ranks 41–200 and require agreement."
+  ],
+  "Fisher contrast": [
+    "Look for features separating top hits from weaker matches.",
+    "Require two groups of top hits to support the same swap."
+  ],
+  "Neighbor distinctiveness": [
+    "A match may stand out from its nearest neighbors.",
+    "Replace rank 15 only if both neighbor groups agree."
+  ],
+  "SoftCentroid": [
+    "Stronger matches deserve more influence on the query.",
+    "Blend the query equally with three softmax-weighted hits."
+  ],
+  "Split covariance": [
+    "Reliable matches should survive changes in the reference set.",
+    "Downweight common directions and penalize unstable scores."
+  ],
+  "Sparse axes": [
+    "A few strong components may carry the query’s meaning.",
+    "Isolate independent components and shrink weak activations."
+  ],
+  "Graph walk": [
+    "Popular documents attract visits from almost anywhere.",
+    "Compare short walks from strong matches and uniform starts."
+  ],
+  "Two facets": [
+    "One document may explain only part of the query.",
+    "Score it alone and paired with each other document."
+  ],
+  "Consensus open": [
+    "One extreme score can dominate an average.",
+    "Swap on any positive median gain across four scaled scores."
+  ],
+  "Consensus": [
+    "A small median gain may hide disagreement.",
+    "Require a clear gain and at least three of four votes."
+  ],
+  "Cosine rescue": [
+    "Feedback can displace useful original results.",
+    "Restore a displaced MiniLM hit when three scores support it."
+  ],
+  "Popularity open": [
+    "Some documents resemble much of the corpus.",
+    "Penalize broad similarity and accept any positive gain."
+  ],
+  "Popularity guarded": [
+    "A popularity penalty can overcorrect a close match.",
+    "Require the adjusted score to improve by more than 0.04."
+  ],
+  "Popularity with support": [
+    "The original query can check a popularity correction.",
+    "Require a gain above 0.02 and a cosine loss of at most 0.005."
+  ],
+  "Reconstruction open": [
+    "A document may explain something other candidates miss.",
+    "Use ridge regression to rank candidates for up to two swaps."
+  ],
+  "Reconstruction guarded": [
+    "A document can help reconstruct the query yet be irrelevant.",
+    "Require four votes and a gain above 0.025 for one swap."
+  ],
+  "Deficit vector": [
+    "The top results may neglect parts of the query.",
+    "Rotate up to 5° toward underrepresented dictionary components."
+  ],
+  "Code cosine": [
+    "Shared sparse patterns may reveal hidden matches.",
+    "Blend signed coefficient cosine with DIFF to choose one swap."
+  ],
+  "Linear open": [
+    "Matching rare query components may signal relevance.",
+    "Accept any average gain across two learned dictionaries."
+  ],
+  "Linear guarded": [
+    "Rare matches can depend on dictionary initialization.",
+    "Require both dictionaries to favor the same proposed swap."
+  ],
+  "Coverage open": [
+    "Repeated evidence for one component may add little.",
+    "Reward gaps in coverage and accept any positive mean gain."
+  ],
+  "Coverage guarded": [
+    "A missing component may be an artifact of one dictionary.",
+    "Require a clear coverage gain supported by both dictionaries."
+  ],
+  "Random open": [
+    "Test whether learning the dictionary adds value.",
+    "Use random bases and accept any positive mean coverage gain."
+  ],
+  "Random guarded": [
+    "Agreement alone might explain gains from learned bases.",
+    "Apply the same coverage thresholds to two random bases."
+  ],
+  "Coverage minimax": [
+    "An average can hide a poor score from one dictionary.",
+    "Choose the swap with the strongest worst-case coverage gain."
+  ],
+  "Joint support": [
+    "A useful addition might improve both match and coverage.",
+    "Require both gains across both learned dictionaries."
+  ],
+  "Ridge denoiser": [
+    "A partial query might reveal its source vector.",
+    "Learn a linear repair and blend it with DIFF."
+  ],
+  "Mask open": [
+    "Missing components can simulate an incomplete query.",
+    "Learn to recover the source and swap on any gain."
+  ],
+  "Mask guarded": [
+    "Synthetic calibration may flag risky source replacements.",
+    "Require the masked model to clear its calibrated margin."
+  ],
+  "Mask wide": [
+    "A single swap may leave several useful candidates behind.",
+    "Allow up to three positive swaps from the masked model."
+  ],
+  "Dense guarded": [
+    "Test whether sparse features help recover masked sources.",
+    "Train on masked queries using only dense geometric features."
+  ],
+  "Noise guarded": [
+    "Test whether the pattern of missing components matters.",
+    "Train on random noise at the same source angle."
+  ],
+  "Agreement": [
+    "Different training signals can expose fragile decisions.",
+    "Require a gain above 0.010 under all three rankers."
+  ],
+  "Selective": [
+    "Reserve changes for unusually confident predictions.",
+    "Require a probability gain above the 90th percentile."
+  ]
+}
