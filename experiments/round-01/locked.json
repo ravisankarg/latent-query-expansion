@@ -1,0 +1,15 @@
+{
+  "predict.py": "c154d1e592fa461b34183ee26c1aba78f498fe1b9534fe6e078da5de6d495a7c",
+  "baseline.py": "8be45ae349a1cca5110a8c212df8bb2845efd4940869609096e59742169bb1cc",
+  "spectral.py": "abfcc31c743e11332c2bb154ea556b1f2ee8e567f20782c3754fc53ebfb40517",
+  "subspace.py": "11d35efd8842dcce9a96d2f08ed35cf56fb29d067e2b7fb1773b4718e3cd9d85",
+  "alternate.py": "a6611136d54cc26332c9430bd0a8161f745ac097301af914bbf9ba7b7230f94e",
+  "PLAN.md": "53f0684f40311792cba4642155b48d70d96ded8312ecbbe8ca09139a9d095e38",
+  "Research_charter.md": "b03ea223161b984285d25535567b83fc9303a949bbd1997348a849b3dee785e6",
+  "samples/nfcorpus.npz": "d3a43c918f992501ab7be5cc7d15d3ce1d978570914e5db12e9846247c0177da",
+  "samples/scifact.npz": "f37dc60765bcef306cf9925869645954228533ce190bf0249590fe318c53f29b",
+  "samples/arguana.npz": "73dd5a4b70ae0e91fbfbb4ded302ac7cd6413add80cee1366588ce571c0f6748",
+  "samples/nfcorpus_dev.npz": "03da96af0809f00b535704bec106f48a884bb9192b304b7fbd902d4ae32df4b0",
+  "samples/scifact_train.npz": "8626261352ae2bb8ecc4f120cbd8776a06d3ae5e713f6f66c512f51681eaef59",
+  "samples/nfcorpus_train.npz": "6a8b60b0491b71949a4f6edb1e8673b8a6211ace62faff3c95439d6121edaa5f"
+}
