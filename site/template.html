@@ -1,0 +1,69 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Latent Query Expansion · BEIR research notebook</title>
+<meta name="description" content="Explore 39 retrieval configurations on frozen 384-dimensional MiniLM embeddings. Compare recall, precision and per-query regressions against DIFF.">
+<meta name="theme-color" content="#0a1e27">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%230b222c'/%3E%3Ccircle cx='17' cy='17' r='11' fill='none' stroke='%23c5f685' stroke-width='3'/%3E%3Cpath d='M23 23L34 34M11 21L22 11' stroke='%23c5f685' stroke-width='3'/%3E%3C/svg%3E">
+<style>@@CSS@@</style></head><body>
+<a class="skip" href="#methods">Skip to results</a>
+<header><div class="wrap">
+<nav aria-label="Primary"><a href="#top" class="brand" id="top"><svg viewBox="0 0 38 38" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="16" cy="16" r="12"/><path d="M24 24L35 35M10 21L22 10M13 10H22V19"/></svg> LQE <span>/</span> Research notebook</a>
+<div class="navlinks"><a href="#charter">Charter</a><a href="#methods">Methods</a><a href="#findings">Findings</a><a href="#next">Next study</a></div><a class="repo" href="@@ROOT@@">GitHub ↗</a></nav>
+<div class="hero">
+<div class="intro"><div class="eyebrow"><i></i> Four rounds &nbsp; / &nbsp; 17 Dec 2026</div>
+<h1>Latent query<br><em>expansion.</em></h1>
+<p>Can a single 384-dimensional query recover more relevant documents without sacrificing precision or making individual searches worse?</p>
+<div class="cta"><a class="btn" href="#methods">Explore 39 configurations <span>↓</span></a><a class="plain" href="@@ROOT@@/tree/main/experiments">View experiments ↗</a></div></div>
+<div class="plot"><div class="tag">Main test &nbsp; / &nbsp; Selected comparisons</div>
+<h2>Recall change vs DIFF</h2><p>Percentage points · 95% paired intervals</p>
+<div class="graph">@@CHART@@</div>
+<div class="scale"><span>−.8</span><span>−.4</span><span>0</span><span>+.4</span><span>+.8</span><span>+1.2</span></div>
+<div class="plotnote">Every interval crosses zero. The largest observed gain was <b>+0.428 points</b> against a target above +5.</div></div>
+</div>
+<div class="strip"><div><b>39</b><span>Configurations</span></div><div><b>17,490</b><span>Documents</span></div><div><b>2,029</b><span>Main queries</span></div><div><b>3,716</b><span>Additional queries</span></div><div><b>0 / 36</b><span>Experiments meeting all goals</span></div></div>
+</div></header>
+<main class="wrap">
+<section id="charter"><div class="kicker">01 &nbsp; / &nbsp; Research charter</div>
+<div class="secthead"><h2>What counts as a win?</h2><a href="@@ROOT@@/blob/main/CHARTER.md">Full protocol ↗</a></div>
+<p class="desc">Use only the current query and existing document embeddings. Return one vector that reproduces the top 15 in an exact scan. All three criteria must hold on real queries.</p>
+<div class="criteria">
+<div><span>Recall@15</span><strong>&gt; +5.00 pp</strong><p>Improve on DIFF’s 53.869% by more than five absolute percentage points.</p></div>
+<div><span>Precision@15</span><strong>≥ 8.977%</strong><p>Match or exceed DIFF’s unrounded mean Precision@15.</p></div>
+<div><span>Query degradation</span><strong>&lt; 1.00%</strong><p>At most 20 of 2,029 queries may lose a judged hit compared with DIFF.</p></div></div>
+<details class="protocol"><summary>Inputs, exclusions and scoring rules</summary>
+<p>All four rounds use the same frozen multilingual MiniLM-L12-v2 vectors for three English BEIR test splits. NFCorpus has 323 queries, SciFact 300 and ArguAna 1,406. No text, lexical scores, other encoder, real query history or human labels enter ranking. Round 4 permits synthetic training pairs built solely from document vectors. Labels enter after rankings are frozen.</p>
+<p>Scores weight each corpus equally. Degradation pools queries and counts a lower number of judged positives in the top 15. Unjudged items receive no credit. Ranking changes within a set are invisible to this measure. The stress check pools NFCorpus development and training queries before weighting that corpus and the SciFact training split equally. These familiar public sets provide exploratory evidence.</p></details>
+</section>
+<section id="methods"><div class="kicker">02 &nbsp; / &nbsp; Method index</div>
+<div class="secthead"><h2>Compare the experiments</h2><a class="outline" href="@@CSV@@" download="LQE_benchmark.csv">Download CSV ↓</a></div>
+<p class="desc">Three baselines and 36 experimental variants. Each entry gives the intuition and the operation. Select a row for confidence intervals, query outcomes and cross-dataset results.</p>
+<div class="toolbar js"><div class="tabs" id="tabs" role="group" aria-label="Round filter"><button data-round="All" aria-pressed="true">All <small>39</small></button><button data-round="Baseline" aria-pressed="false">Baselines <small>3</small></button><button data-round="Round 1" aria-pressed="false">R1 <small>5</small></button><button data-round="Round 2" aria-pressed="false">R2 <small>13</small></button><button data-round="Round 3" aria-pressed="false">R3 <small>10</small></button><button data-round="Round 4" aria-pressed="false">R4 <small>8</small></button></div>
+<div class="filters"><label>Sample<select id="sample"><option value="0">Main · 3 corpora</option><option value="1">NFCorpus</option><option value="2">SciFact</option><option value="3">ArguAna</option><option value="4">Stress · 2 corpora</option></select></label><label>Sort by<select id="sort"><option value="-1">Round order</option><option value="0">Highest recall</option><option value="1">Highest precision</option><option value="4">Lowest regression</option></select></label>
+<label class="search">Find a method<input type="search" id="search" placeholder="e.g. graph, sparse, mask" autocomplete="off"></label>
+<label class="check"><input type="checkbox" id="safe">Recall up, precision held,<br>less than 1% worse</label></div>
+</div>
+<div id="roundnote" class="context">@@FIRSTNOTE@@</div>
+<div class="tablemeta"><span id="count" aria-live="polite">39 configurations</span><span>Δ vs DIFF in points · Worse = queries losing hits</span></div>
+<noscript>All methods are listed below for the main test. Enable JavaScript for filters and other samples.</noscript>
+<div class="tablewrap"><table class="board"><thead><tr><th>Method</th><th>Intuition &amp; operation</th><th>R@15</th><th>P@15</th><th>Δ R</th><th>Δ P</th><th>Worse</th><th aria-label="Details"></th></tr></thead><tbody id="board">@@ROWS@@</tbody></table></div>
+<div class="pager js"><button id="reset">Clear filters</button><span id="pageinfo"></span><div><button id="prev" aria-label="Previous page">← Prev</button> <button id="nextpage" aria-label="Next page">Next →</button> <button id="showall">Show all</button></div></div>
+<p class="footnote">The filter accepts any positive recall change. The full research goal requires more than five points. Figures are rounded for display. A dash indicates an untested sample. Small observed differences may be sampling noise.</p>
+</section>
+<section id="findings"><div class="kicker">03 &nbsp; / &nbsp; Findings</div>
+<div class="secthead"><h2>Where the methods fell short</h2><a href="@@ROOT@@/blob/main/FINDINGS.md">Read the analysis ↗</a></div>
+<div class="funnel"><div><b>36</b>variants tested</div><div><b>18</b>improved recall</div><div><b>12</b>also held precision</div><div><b>7</b>also stayed below 1% loss</div><div><b>0</b>cleared all goals</div></div>
+<p class="desc">Six of the seven were also tested on the additional queries. All six exceeded 1% degradation there. None of the experimental recall gains on the main test had a paired 95% interval entirely above zero.</p>
+<div class="lessons">
+<article><div class="mini">R1 / Geometry</div><h3>Changing a list rarely changed the hit count.</h3><p>Fisher contrast changed 792 lists. Of those, 757 tied DIFF on the number of relevant documents. It improved 23 queries and hurt 12.</p><a href="@@ROOT@@/tree/main/experiments/round-01">Round 1 code ↗</a></article>
+<article><div class="mini">R2 / Corpus structure</div><h3>Making a swap is easier than choosing it.</h3><p>One vector achieved 34,673 of 41,384 attempted swaps. Perfect choice among these could have gained 6.875 points. That upper bound uses the labels. The best observed gain was 0.428 points.</p><a href="@@ROOT@@/tree/main/experiments/round-02">Round 2 code ↗</a></article>
+<article><div class="mini">R3 / Sparse components</div><h3>Matching beat the missing-component hypothesis.</h3><p>On 1,416 near-tied triplets, sparse matching favored a missed positive in 63.16% of comparisons. Rewarding missing components reached 54.99%. These are conditional comparisons, separate from Recall@15.</p><a href="@@ROOT@@/tree/main/experiments/round-03">Round 3 code ↗</a></article>
+<article><div class="mini">R4 / Synthetic pairs</div><h3>Recovering a source did not transfer to real search.</h3><p>Mask guarded gained 5.436 points on masked synthetic queries. On BEIR it lost 0.190 recall points and 0.142 precision points. It improved 20 real queries and hurt 50.</p><a href="@@ROOT@@/tree/main/experiments/round-04">Round 4 code ↗</a></article>
+</div></section>
+<section id="next"><div class="proposal"><div><div class="eyebrow"><i></i> Round 5 &nbsp; / &nbsp; Proposed</div><h2>Can one query have several right answers?</h2><p>Train on directions shared by small groups of related documents. Their membership supplies provisional positives. This study has no measured results yet.</p></div>
+<ol><li>Hold out near-duplicate groups before creating synthetic queries.</li><li>Compare multi-positive, single-source and shuffled groups under identical conditions.</li><li>Freeze the rules and test on fresh real queries. Report newly found positives and displaced hits by corpus.</li></ol></div>
+</section>
+</main>
+<footer><div class="wrap"><b>Latent Query Expansion</b><div><a href="https://github.com/beir-cellar/beir">BEIR ↗</a><a href="https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2">Encoder ↗</a><a href="https://arxiv.org/abs/2610.29464">DIFF ↗</a><a href="#top">Back to top ↑</a></div></div></footer>
+<script id="payload" type="application/json">@@DATA@@</script>
+<script>@@JS@@</script>
+</body></html>
