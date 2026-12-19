@@ -224,3 +224,22 @@ footer b {margin-right:auto}
   .language td,.language th {padding-inline:5px;font-size:.77rem}
   .language thead th {font-size:.715rem}
 }
+
+/* Paired changes compare two runs of Focused on the same split. */
+#stemming[hidden] {display:none}
+#stemming {margin:26px 0}
+#stemming .trace b {color:white}
+.stem-word,.metric-values {font-size:clamp(1.24rem,2.2vw,1.8rem);font-weight:650;line-height:1.35}
+.stem-word {margin-top:22px;overflow-wrap:anywhere}
+.stem-word span {color:var(--sea);padding-inline:6px}
+.metric {padding:16px 0;border-bottom:1px solid #ffffff32}
+.metric-head {display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;font-size:.96rem}
+.metric-head .gain {color:var(--lime)}
+.metric-head .decline {color:#ffb69c}
+.metric-values {margin-block:4px}
+.metric-values span {color:#a7c7c4}
+.interval {color:#c4d8d6;font-size:.83rem}
+@media(max-width:460px) {
+  .metric-head,#stemming .trace p {font-size:.875rem}
+  .interval {font-size:.77rem}
+}

@@ -35,6 +35,35 @@ an existing embedding index can call [Focused](round-05/focused.py) or
 document encoding. All queries use the same encoder and decision rule. No
 training data or answer labels are needed.
 
+## Compare stemming on your own documents
+
+Use the [setup above](#run-focused-on-your-own-text) once. Choose the language
+of the gallery and query. For example, with French documents, run
+
+```bash
+python experiments/search_text.py documents.json --encoder "$HOME/lqe/encoder" --language french --compare-stemming --query "Comment protéger les orchidées du gel ?"
+```
+
+This option is available for the seven languages in the [paired study](multilingual/README.md#does-stemming-help).
+English uses the original Round 5 tokenizer and has no paired benchmark here.
+The two lexical indexes share one document matrix, one query embedding and
+one DIFF reference. Each ranking is checked by exact search. The comparison
+requires extra text-index memory and a second search. It needs no training.
+For multiple queries, omit `--query` and send one question per line.
+
+The usual output keeps its meaning. Three additional fields describe the
+comparison.
+
+| Extra field | Meaning |
+|---|---|
+| `without_stemming` | The control's `rows`, `cosine` and `vector` with the same Unicode tokenizer and stemming off |
+| `added_by_stemming` | Rows in the stemmed top 15 only, ordered by their stemmed ranks |
+| `removed_by_stemming` | Rows in the unstemmed top 15 only, ordered by their unstemmed ranks |
+
+An empty change list means the same documents were retrieved. Their order
+can still change. Judgments are needed to tell whether a change improved
+recall or precision. [Compare the measured changes by language →](https://ravisankarg.github.io/latent-query-expansion/#stemming)
+
 ## Original vector-only runs
 
 The staging instructions below apply to the original vector-only experiments.

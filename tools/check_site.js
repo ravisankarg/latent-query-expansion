@@ -54,6 +54,7 @@ console.log('Passed static checks, 195 detail views, sample and round filters, s
   node('sample').value='main';
   node('sort').value='method';
   node('example').value='0';
+  node('stem-split').value='mlqa-arabic';
   vm.runInNewContext(program, {document:{getElementById:node},location:{protocol:'file:'}});
   const list=node('board');
   list.querySelector=()=>el();
@@ -92,6 +93,24 @@ console.log('Passed static checks, 195 detail views, sample and round filters, s
     assert.equal(node('trace').innerHTML.includes('class="new"'),i===0);
     assert.ok(node('trace').innerHTML.includes(study.demo.runs[i].total.toFixed(3)));
   }
+  assert.equal(Object.keys(study.pairs).length,8);
+  assert.equal(new Set(Object.values(study.pairs).map(s=>s.language)).size,7);
+  assert.equal(node('stemming').hidden,false);
+  for(const [key,{on,off,effect,example}] of Object.entries(study.pairs)){
+    set('stem-split', key);
+    const rendered = node('stem-result').innerHTML;
+    for(const number of [on.R15_pct,on.P15_pct,off.R15_pct,off.P15_pct]){
+      assert.ok(rendered.includes(number.toFixed(3)+'%'));
+    }
+    for(const k of ['dR_pp','dP_pp','recall_low','recall_high','precision_low','precision_high']){
+      const x=effect[k];
+      assert.ok(rendered.includes((x<0?'−':'+') + Math.abs(x).toFixed(3)));
+    }
+    for(const word of example) assert.ok(node('stem-example').innerHTML.includes(word));
+    assert.equal(effect.wins + effect.ties + effect.losses, effect.queries);
+    assert.equal(rendered.match(/class="decline"/g)?.length || 0,
+                 Number(effect.dR_pp<0)+Number(effect.dP_pp<0));
+  }
   const direct=Array.from(html.matchAll(/data-csv href="data:text\/csv;charset=utf-8;base64,([^"]+)" download="([^"]+)"/g));
   assert.equal(direct.length,3);
   for(const [,encoded,name] of direct){
@@ -99,5 +118,5 @@ console.log('Passed static checks, 195 detail views, sample and round filters, s
   }
   assert.equal((html.match(/data-language="/g)||[]).length,8);
   assert.ok(!html.includes('@@'));
-  console.log('Verified the 164 Round 5 comparisons, all three examples, eight language splits and three CSV files.');
+  console.log('Verified the 164 Round 5 comparisons, all three examples, eight paired stemmer views and three CSV files.');
 }

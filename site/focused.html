@@ -74,13 +74,25 @@
 </section>
 <section id="multilingual"><div class="kicker">03 &nbsp; / &nbsp; Multilingual transfer</div>
 <div class="heading"><h2>Seven languages, eight test sets</h2><a class="borderlink" data-csv href="@@LANG_CSV@@" download="LQE_multilingual.csv">Multilingual CSV ↓</a></div>
-<p class="lead">Each of the 24,232 questions searches longer passages in its own language. We used a separate Snowball stemmer for each language and kept every retrieval threshold fixed. Both Hindi tests use the same Hindi stemmer.</p>
+<p class="lead">Each of the 24,232 questions searches longer passages in its own language. We used a separate Snowball stemmer for each language and kept every retrieval threshold fixed. Both Hindi tests use the same Hindi stemmer. <a href="#stemming">Compare stemming on and off ↓</a></p>
 <div class="tableframe"><table class="language"><caption>DIFF → Focused at rank 15. Stem Δ compares Focused with and without stemming. All changes are in percentage points.</caption>
 <thead><tr><th>Language</th><th>Queries</th><th>Passages</th><th>Recall@15</th><th>Δ recall</th><th>Precision@15</th><th>Δ precision</th><th>Losses</th><th>Stem Δ recall</th></tr></thead>
 <tbody>@@LANG_ROWS@@</tbody></table></div>
 <div class="pair">
 <div><h3>Did the English rule transfer?</h3><p>Every split gained over five recall points without a precision drop and had fewer than 1% losses. On the seven MTEB splits the mean gains were <b>+16.303 recall points</b> and <b>+1.087 precision points</b>. Of 23,760 questions, 107 lost hits (0.450%). Across all eight tests, 24,219 of 24,232 questions have a single judged answer, so recall and precision usually move together.</p></div>
 <div><h3>Did stemming make the difference?</h3><p>Across all eight tests, switching on stemming changed recall by <b>+0.129 points</b> (95% interval −0.268 to +0.522). Tamil and Arabic benefited most. Spanish and both Hindi tests did better without stemming. The stemmed version had 107 losses against DIFF, compared with 144 without it.</p></div>
+</div>
+<div id="stemming" class="demo" hidden>
+<div>
+<div class="kicker">Paired comparison &nbsp; / &nbsp; Focused</div>
+<h3>What changes with stemming?</h3>
+<p>Choose a test split to see how its stemmer changes search results. Both runs use the same questions, passages, tokenization and frozen vectors.</p>
+<label for="stem-split">Language and test split</label>
+<select id="stem-split" aria-controls="stem-result stem-example"></select>
+<div id="stem-example"></div>
+<p class="small"><a href="@@REPO@@/blob/main/experiments/README.md#compare-stemming-on-your-own-documents">Compare your own documents ↗</a></p>
+</div>
+<div id="stem-result" class="trace" aria-live="polite" aria-atomic="true"></div>
 </div>
 <details><summary>Language handling, data sources and limitations</summary>
 <p>For each index, apply Unicode NFKC normalization and case folding, retaining marks attached to letters. Apply the named language’s stemmer to both query and passage tokens for word and word-pair matching. Character features use the original normalized tokens. Numbers and tokens shorter than three characters skip stemming. Missing algorithms raise an error. The comparison run keeps the same tokenizer with stemming switched off.</p>
@@ -120,7 +132,7 @@ vector, rows = search.expand(query_vector, query_text)</code></pre>
 <p>Save at least 32 document strings in a UTF-8 JSON array. From the repository root, install the <a href="@@REPO@@/blob/main/experiments/README.md#run-focused-on-your-own-text">pinned dependencies</a>. Fetch the encoder once, then search locally.</p>
 <pre><code>python experiments/multilingual/fetch_encoder.py "$HOME/lqe"
 python experiments/search_text.py documents.json --encoder "$HOME/lqe/encoder" --language english --query "How do I protect orchids from frost?"</code></pre>
-<p>Choose English, Arabic, French, German, Hindi, Norwegian, Spanish or Tamil using the lowercase language name. Omit <code>--query</code> to read queries from standard input and reuse the index. Each output includes the DIFF rows, the final 15 rows and cosine scores, and the expanded vector.</p></details>
+<p>Choose English, Arabic, French, German, Hindi, Norwegian, Spanish or Tamil using the lowercase language name. Omit <code>--query</code> to read queries from standard input and reuse the index. Each output includes the DIFF rows, the final 15 rows and cosine scores, and the expanded vector. For the seven multilingual test languages, add <code>--compare-stemming</code> to get the second ranking and the documents added or removed by stemming.</p></details>
 <div class="links"><a href="@@REPO@@/blob/main/experiments/search_text.py">Text search CLI ↗</a><a href="@@SOURCE@@/run.sh">Benchmark script ↗</a><a href="@@REPO@@/tree/main/data/round-05">Data and hashes ↗</a><a href="@@SOURCE@@/JOURNAL.md">Research notebook ↗</a><a href="vector-only.html">Vector-only archive →</a></div>
 </section>
 </main>

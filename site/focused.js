@@ -1,7 +1,7 @@
 (() => {
   'use strict';
   const get = id => document.getElementById(id);
-  const {results, methods, samples, demo} = JSON.parse(get('study').textContent);
+  const {results, methods, samples, demo, pairs} = JSON.parse(get('study').textContent);
   const fmt = value => value.toFixed(3);
   const sign = value => (value >= 0 ? '+' : '−') + fmt(Math.abs(value));
   const integer = value => value.toLocaleString('en-US');
@@ -31,6 +31,31 @@
   }
   example.onchange = explain;
   explain();
+
+  const split = get('stem-split');
+  split.innerHTML = Object.entries(pairs).map(([key, s]) =>
+    `<option value="${escape(key)}">${escape(s.label)}</option>`).join('');
+  function compareStemming() {
+    const {language, example: [word, stem], off, on, effect: e} = pairs[split.value];
+    const metric = (label, field, delta, low, high) => `
+      <div class="metric">
+        <div class="metric-head"><b>${label}@15</b>
+          <strong class="${delta < 0 ? 'decline' : 'gain'}">${sign(delta)} pp</strong></div>
+        <div class="metric-values">${fmt(off[field])}% <span>→</span> ${fmt(on[field])}%</div>
+        <div class="interval">95% interval for Δ &nbsp; ${sign(low)} to ${sign(high)} pp</div>
+      </div>`;
+    get('stem-example').innerHTML = `
+      <div class="stem-word"><bdi>${escape(word)}</bdi> <span>→</span> <bdi>${escape(stem)}</bdi></div>
+      <p class="small">Example from the ${escape(language[0].toUpperCase() + language.slice(1))} Snowball stemmer. The output is a matching key.</p>`;
+    get('stem-result').innerHTML = `
+      <div class="kicker">Stemming off → on</div>
+      ${metric('Recall','R15_pct',e.dR_pp,e.recall_low,e.recall_high)}
+      ${metric('Precision','P15_pct',e.dP_pp,e.precision_low,e.precision_high)}
+      <p>With stemming, <b>${integer(e.wins)}</b> questions gained hits, <b>${integer(e.losses)}</b> lost hits and <b>${integer(e.ties)}</b> tied.</p>`;
+  }
+  split.onchange = compareStemming;
+  compareStemming();
+  get('stemming').hidden = false;
 
   const sample = get('sample'), sort = get('sort'), pass = get('pass'), board = get('board');
   let expanded = '';

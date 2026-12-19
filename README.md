@@ -20,7 +20,7 @@
 
 [Seven MTEB test splits](data/multilingual/mteb.csv) across Arabic, French, German, Hindi, Spanish and Tamil gained **16.303 recall points** and **1.087 precision points** over DIFF. The loss rate was **0.450%** (107 of 23,760). A separate [Norwegian NorQuAD test](experiments/multilingual/README.md) gained 11.864 and 0.791 points respectively, with no losses in 472 questions. Every test passed individually. The Norwegian experiment used the original LTG contexts after the MTEB conversion failed a document-ID check.
 
-Every language has its own Snowball stemmer. The [paired comparison](data/multilingual/stemming.csv) shows that stemming helped Tamil and Arabic, while Spanish and both Hindi tests did better without it. The method kept the same thresholds on all eight splits. Each question searches passages in its own language. [Interactive results](https://ravisankarg.github.io/latent-query-expansion/#multilingual) · [All eight tests](docs/LQE_multilingual.csv) · [Language code](experiments/multilingual/analyzer.py)
+Every language has its own Snowball stemmer. The [paired comparison](data/multilingual/stemming.csv) shows that stemming helped Tamil and Arabic, while Spanish and both Hindi tests did better without it. The method kept the same thresholds on all eight splits. Each question searches passages in its own language. [Compare stemming on and off](https://ravisankarg.github.io/latent-query-expansion/#stemming) · [Interactive results](https://ravisankarg.github.io/latent-query-expansion/#multilingual) · [All eight tests](docs/LQE_multilingual.csv) · [Language code](experiments/multilingual/analyzer.py)
 
 ### Run a query without downloading a model
 
@@ -33,7 +33,7 @@ python experiments/round-05/check_results.py
 python experiments/multilingual/check_multilingual.py
 ```
 
-The [synthetic example](experiments/round-05/demo.py) shows why three distinct clues can move a guide from rank 25 to 15 while repeating one clue leaves the list unchanged. To search your own JSON array of documents, use the [local text search command](experiments/README.md#run-focused-on-your-own-text). For full runs, use the [English reproduction guide](experiments/round-05/README.md) and [language-specific setup](experiments/multilingual/README.md).
+The [synthetic example](experiments/round-05/demo.py) shows why three distinct clues can move a guide from rank 25 to 15 while repeating one clue leaves the list unchanged. To search your own JSON array of documents, use the [local text search command](experiments/README.md#run-focused-on-your-own-text). Add [`--compare-stemming`](experiments/README.md#compare-stemming-on-your-own-documents) to see both top-15 lists and which documents changed. For full runs, use the [English reproduction guide](experiments/round-05/README.md) and [language-specific setup](experiments/multilingual/README.md).
 
 ### Original vector-only benchmark · Rounds 1–4
 

@@ -50,6 +50,9 @@ queries. These results use the text and vector inputs allowed in Round 5.
 
 ## Does stemming help?
 
+[Explore the paired measurements by language](https://ravisankarg.github.io/latent-query-expansion/#stemming)
+or [run the comparison on your own documents](../README.md#compare-stemming-on-your-own-documents).
+
 The next table compares Focused to itself with stemming disabled. Positive
 deltas favor stemming. Wins and losses in this table use **the unstemmed
 method** as the reference. Each confidence interval comes from per-question
@@ -187,3 +190,19 @@ The seven unchanged splits reused the same frozen vectors after the input
 correction. The driver writes the two main tables, paired stemmer table and
 audit manifest under `multilingual/runs/release/`. Only aggregate results and
 hashes are included in this repository.
+
+### Check the CLI against the saved rankings
+
+After `run.sh`, run the following command from this directory. The optional
+worker count controls how many splits are processed concurrently. One worker
+uses the least memory.
+
+```bash
+python replay_cli.py "$HOME/lqe-language-run" --workers 1
+```
+
+[The replay](replay_cli.py) uses the saved query and passage vectors. It
+checks both output vectors and the ordered top 15 against the archived
+predictions, verifies DIFF and checks the added and removed rows. All 24,232
+question pairs passed on the published run. This check exercises the ranking
+path with cached embeddings. It does not re-encode the benchmark text.

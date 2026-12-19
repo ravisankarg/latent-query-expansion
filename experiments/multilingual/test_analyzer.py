@@ -1,19 +1,13 @@
 """Exercise the language-specific index without downloading any model or corpus."""
+import json
+from pathlib import Path
 import unittest
 
 import numpy as np
 
 from analyzer import LANGUAGES, LocalizedFocused, Snowball, lexical_index, tokens
 
-EXAMPLES = {
-    'arabic': ('المدارس', 'مدارس'),
-    'french': ('maisons', 'maison'),
-    'german': ('Häuser', 'haus'),
-    'hindi': ('किताबों', 'किताब'),
-    'norwegian': ('bøkene', 'bøk'),
-    'spanish': ('jardines', 'jardin'),
-    'tamil': ('மரங்கள்', 'மரங்'),
-}
+EXAMPLES = json.loads(Path(__file__).with_name('stem_examples.json').read_text(encoding='utf-8'))
 
 
 class Analyzers(unittest.TestCase):
