@@ -1,8 +1,43 @@
 # Latent Query Expansion
 
-**Can a single 384-dimensional vector improve recall without losing precision or hurting individual queries?**
+**Focused gained 5.581 percentage points of Recall@15 with no drop in mean Precision@15.** It was the only one of 17 Round 5 configurations to meet all three criteria on the main English BEIR test. The comparison is against DIFF with five feedback documents.
 
-[Explore the interactive benchmark →](https://ravisankarg.github.io/latent-query-expansion/) · [Research charter](CHARTER.md) · [Code and reruns](experiments/README.md) · [Findings and next study](FINDINGS.md) · [Results CSV](docs/LQE_benchmark.csv)
+[Explore the results →](https://ravisankarg.github.io/latent-query-expansion/) · [Try the worked example](https://ravisankarg.github.io/latent-query-expansion/#demo) · [Method and code](experiments/round-05/README.md) · [Multilingual tests](experiments/multilingual/README.md) · [Research notebook](experiments/round-05/JOURNAL.md)
+
+| English test | DIFF | Focused | Change |
+|---|---:|---:|---:|
+| Recall@15 | 53.869% | 59.450% | +5.581 pp |
+| Precision@15 | 8.977% | 9.537% | +0.560 pp |
+| Queries with fewer hits than DIFF | — | 13 / 2,029 | 0.641% |
+
+**What changed?** Round 5 allows current query and document text alongside the frozen vectors. Focused uses rare word matches to find candidates the encoder missed. It protects DIFF’s first five hits, requires multiple distinct clues and accepts an update only when one normalized vector retrieves the chosen 15 by exact search. [Full calculation](experiments/round-05/MATH.md) · [Single-query function](experiments/round-05/focused.py) · [Round 5 CSV](docs/LQE_round_5.csv)
+
+**Training required?** None. We used [paraphrase-multilingual-MiniLM-L12-v2](https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2/tree/e8f8c211226b894fcb81acc59f3b34ba3efd5f42), 384 dimensions, masked mean pooling at up to 128 tokens and unit normalization. The lexical index reads full text. Building posting lists and scanning vectors takes extra memory and computation.
+
+**Where does it work?** The headline averages NFCorpus, SciFact and ArguAna equally. All three datasets improved in both metrics, with 91% of the recall gain coming from SciFact. The paired 95% interval for recall gain is +4.216 to +7.021 points. On the stress splits, 38 of 3,716 queries lost hits, one over the limit. On SCIDOCS, recall rose 3.293 points and precision rose 1.087 points, with 45 of 1,000 queries worse. The original embeddings were unavailable. A reconstructed snapshot reproduced the archived reference means within 0.000001 percentage points.
+
+### Multilingual question-to-passage tests
+
+[Seven MTEB test splits](data/multilingual/mteb.csv) across Arabic, French, German, Hindi, Spanish and Tamil gained **16.303 recall points** and **1.087 precision points** over DIFF. The loss rate was **0.450%** (107 of 23,760). A separate [Norwegian NorQuAD test](experiments/multilingual/README.md) gained 11.864 and 0.791 points respectively, with no losses in 472 questions. Every test passed individually. The Norwegian experiment used the original LTG contexts after the MTEB conversion failed a document-ID check.
+
+Every language has its own Snowball stemmer. The [paired comparison](data/multilingual/stemming.csv) shows that stemming helped Tamil and Arabic, while Spanish and both Hindi tests did better without it. The method kept the same thresholds on all eight splits. Each question searches passages in its own language. [Interactive results](https://ravisankarg.github.io/latent-query-expansion/#multilingual) · [All eight tests](docs/LQE_multilingual.csv) · [Language code](experiments/multilingual/analyzer.py)
+
+### Run a query without downloading a model
+
+In a fresh Python 3.10 environment with system Snowball installed (`libstemmer0d` on Debian or Ubuntu), run these commands from the repository root.
+
+```bash
+python -m pip install numpy==2.2.6 scipy==1.15.3
+python experiments/round-05/demo.py
+python experiments/round-05/check_results.py
+python experiments/multilingual/check_multilingual.py
+```
+
+The [synthetic example](experiments/round-05/demo.py) shows why three distinct clues can move a guide from rank 25 to 15 while repeating one clue leaves the list unchanged. To search your own JSON array of documents, use the [local text search command](experiments/README.md#run-focused-on-your-own-text). For full runs, use the [English reproduction guide](experiments/round-05/README.md) and [language-specific setup](experiments/multilingual/README.md).
+
+### Original vector-only benchmark · Rounds 1–4
+
+[Interactive archive →](https://ravisankarg.github.io/latent-query-expansion/vector-only.html) · [Original charter](CHARTER.md) · [Code and reruns](experiments/README.md) · [Findings and next study](FINDINGS.md) · [Rounds 1–4 CSV](docs/LQE_benchmark.csv)
 
 We evaluated 36 experimental configurations against three shared baselines on the same frozen multilingual MiniLM embeddings. Of the 36, **18** improved observed recall, **12** also preserved precision, **7** also stayed below 1% pooled degradation and **0** achieved the five-point goal. No experimental recall gain had a main-test 95% paired interval entirely above zero.
 
@@ -71,16 +106,16 @@ The first line of each explanation gives the intuition. The second describes the
 
 ### What comes next
 
-The proposed fifth round learns from several related documents per synthetic query. Test it against single-source and shuffled-group controls on fresh real queries before recommending it. [Read the study design and limitations →](FINDINGS.md)
+The original vector-only proposal learns from several related documents per synthetic query. It remains untested. [Read the study design and limitations →](FINDINGS.md)
 
 ### Explore the evidence
 
-- [All configurations](docs/LQE_benchmark.csv) include main-test confidence intervals, wins, ties, losses, per-corpus scores and the stress check.
+- [All 39 vector-only configurations](docs/LQE_benchmark.csv) include main-test confidence intervals, wins, ties, losses, per-corpus scores and the stress check.
 - [Aggregate experiment outputs](data/) include measured ranking summaries and separately labeled diagnostic bounds. [Rerun instructions](experiments/README.md) specify the local inputs required. This repository omits the source embeddings, individual query data and judgments.
 - [Scoring rules](CHARTER.md) explain equal corpus weighting and why a higher macro recall can coexist with more query losses than wins.
 
 ### Rebuild the site
 
-Run `python3 tools/build.py` at the root after changing the aggregate CSV, method descriptions or page templates. The Python standard library is sufficient. Commit the generated README and docs files. The site is a standalone HTML file and works offline. GitHub Pages serves the `docs` folder on `main`.
+Run `python3 tools/build.py` at the root after changing the aggregate CSV, method descriptions or page templates. The Python standard library is sufficient. Commit the generated README and docs files. Each of the two HTML pages embeds its own data and works offline. GitHub Pages serves the `docs` folder on `main`.
 
 Run `python3 tools/validate.py` to compare all measured rows to the archived tables. Run `node tools/check_site.js` for the offline checks covering filtering, sorting, method details and CSV integrity.

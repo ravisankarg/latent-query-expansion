@@ -1,0 +1,19 @@
+{
+  "MiniLM": ["Vector baseline", "Rank the frozen document vectors by their cosine similarity to the original query.", "vector.py"],
+  "DIFF": ["Vector baseline", "Use the first five MiniLM results to compute a bounded rotation. This is the reference for all differences.", "../round-01/baseline.py"],
+  "Rocchio": ["Vector baseline", "Add half the mean of the first five MiniLM vectors to the query and normalize.", "vector.py"],
+  "Residual": ["Vector control", "Mix DIFF with a centered direction that downweights high-variance corpus axes.", "vector.py"],
+  "BM25": ["Text control", "Rank by stem BM25. Fill empty lexical slots using dense scores, then find one vector for the requested set.", "terms.py"],
+  "Rank fusion": ["Text + vectors", "Add reciprocal ranks for DIFF and positive stem matches, using 30 plus the one-based rank in each denominator.", "policy.py"],
+  "Evidence open": ["Text + vectors", "Blend 60% lexical evidence with 40% dense evidence and take the best 15, with no protection for earlier hits.", "policy.py"],
+  "Two clues": ["Text + vectors", "Protect the first five DIFF hits and admit up to five outsiders from the lexical top ten if they cover enough informative stems.", "policy.py"],
+  "Focused": ["Primary method", "Require a specific query and two informative stem matches. Protect the first five DIFF hits and give other incumbents a 0.05 advantage.", "focused.py"],
+  "Witness": ["Text + vectors", "Use the same evidence requirements as Focused, then reserve up to five slots for eligible lexical outsiders.", "policy.py"],
+  "Split budget": ["Text + vectors", "Allow up to seven lexical outsiders when the information sum lies between two and eight times the log of the eligible gallery size.", "policy.py"],
+  "Joint support": ["Co-occurrence", "Count documents containing the matched stems together. Require at most 15 supporting rows and at least 30% query coverage, then compare scores.", "competition.py"],
+  "Joint list": ["Co-occurrence", "Reserve up to five slots for lexical outsiders that pass the joint support and coverage tests.", "competition.py"],
+  "Scarcity": ["Co-occurrence", "Admit up to seven outsiders when only a small group covers at least half of the highest matched information.", "competition.py"],
+  "Coverage floor": ["Co-occurrence", "Admit up to three rare combinations that recover enough information from clues missing in the DIFF results.", "competition.py"],
+  "Two sources": ["Co-occurrence", "When the query has enough focus, protect the leading five matches from both channels and fill the remaining slots by score.", "competition.py"],
+  "Joint bounded": ["Co-occurrence", "Apply Joint support, then revert to DIFF if its vector turns by more than 15 degrees.", "competition.py"]
+}

@@ -1,6 +1,16 @@
 # Findings and next study
 
-## What survived the comparison?
+## Round 5 · Text and vector retrieval
+
+The [separate hybrid study](experiments/round-05/README.md) allows query and document text. With the encoder frozen, Focused gained 5.581 macro recall points and 0.560 macro precision points over DIFF. It lost hits on 13 of 2,029 main queries. The stress set gained 8.733 and 0.896 points respectively, with 38 of 3,716 queries worse. That exceeds the stress limit by one. [Read the reasoning and failed attempts](experiments/round-05/JOURNAL.md).
+
+## Do the same rules transfer to other languages?
+
+On [seven MTEB test splits](experiments/multilingual/README.md) the fixed policy gained 16.303 recall points and 1.087 precision points. Adding a separate Norwegian question-to-context test brings the eight-split gain to 15.748 and 1.050 points respectively. All eight passed individually. The unstemmed control also gained 15.619 recall points. The paired change from enabling each language’s stemmer was only +0.129 points on average, with a 95% interval from −0.268 to +0.522. It helped Tamil and Arabic and reduced recall on Spanish and both Hindi tests.
+
+The method can rescue a passage missed by both vector baselines. Overall, 3,481 incoming judged hits were absent from both MiniLM and DIFF. The new tests mostly have one judged positive per query and small passage collections. These conditions make the result specific to same-language question-to-passage retrieval at 15. The seven-split mean excludes a Norwegian conversion with missing references. The eighth test uses all questions and contexts in the original public LTG test.
+
+## What survived the vector-only comparison in Rounds 1–4?
 
 Of 36 experimental configurations, 18 raised observed Recall@15, 12 also preserved Precision@15, and seven also stayed below 1% pooled degradation on the main test. None beat DIFF by more than five recall points. No main-test 95% interval for an experimental recall change lay entirely above zero. Of the seven with positive changes and both safeguards, six were stress-tested and all six exceeded the 1% regression limit there. The neighbor follow-up lacks a stress result.
 
@@ -20,7 +30,7 @@ Of 36 experimental configurations, 18 raised observed Recall@15, 12 also preserv
 
 **04 · Source recovery transferred poorly.** Mask guarded gained 5.436 points on masked synthetic queries but lost 0.190 recall points and 0.142 precision points on the real test. It improved 174 of 570 available opportunities on masked queries and 20 of 477 on real ones. Here an opportunity means the candidate pool contained a missed positive and a bottom-five slot lacked a positive judgment. The real loss rate was 2.46%. The synthetic target is one originating document. Several documents can answer a real query.
 
-## Round 5 proposal · Multi-positive synthetic training
+## Original vector-only proposal · Multi-positive synthetic training
 
 **Status — untested.** Keep DIFF as the comparison. The next study asks whether a query made from features shared by several related documents can teach a better ranking policy than one made from a single source.
 

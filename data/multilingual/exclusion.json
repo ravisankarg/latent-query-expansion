@@ -1,0 +1,12 @@
+{
+  "questions": 1024,
+  "documents": 1048,
+  "judgments": 2048,
+  "missing_links": 490,
+  "missing_document_ids": 280,
+  "reachable_positive_counts": {
+    "0": 13,
+    "1": 464,
+    "2": 547
+  }
+}

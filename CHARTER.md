@@ -12,7 +12,11 @@
 
 A query loses when its top 15 contains fewer judged positives than DIFF's. Report regressions versus the original encoder separately. Changing the order or replacing one positive with another can leave the count unchanged. This measure captures only one form of query drift.
 
-## What the algorithm sees
+## Expanded inputs in Round 5
+
+The [text and vector study](experiments/round-05/PLAN.md) additionally allows current query text and the full text of each indexed document. All three main criteria above and the single-vector requirement still apply. The encoder stays frozen. The rules permit corpus scans, including word statistics, and disallow corpus-specific rules or training on relevance labels. The final rotation from DIFF has no angle limit. The [multilingual tests](experiments/multilingual/PLAN.md) specify a stemmer by language and keep the same decision rule. They are reported separately from the main English result.
+
+## What the algorithm sees in the original vector-only study (Rounds 1–4)
 
 - The current 384-dimensional query and the corpus of document vectors from the frozen [multilingual MiniLM-L12-v2](https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2) encoder. A full corpus scan is allowed.
 - A single expanded vector must reproduce its top 15 through exact search in the original index. Changes to this requirement must be reported separately.

@@ -19,7 +19,7 @@ def digest(path):
 
 
 def lock(folder):
-    sources = ['PLAN.md', 'sources.json', 'fetch_tests.py', 'prepare_tests.py',
+    sources = ['PLAN.md', 'sources.json', 'convert_qa.py', 'fetch_tests.py', 'prepare_tests.py',
                'analyzer.py', 'rank_tests.py', 'score_tests.py', '../round-01/baseline.py']
     sources.extend('../round-05/'+p for p in ['vector.py', 'focused.py', 'terms.py', 'snapshot.py',
                                              'policy.py', 'evaluate.py'])

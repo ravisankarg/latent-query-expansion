@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Focused · Latent Query Expansion</title>
+<meta name="description" content="Focused improves macro recall by 5.581 points over DIFF on three BEIR test sets. Explore the frozen MiniLM method, exact-search example, multilingual tests and code.">
+<meta name="theme-color" content="#091f29">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%230b222c'/%3E%3Ccircle cx='17' cy='17' r='11' fill='none' stroke='%23c5f685' stroke-width='3'/%3E%3Cpath d='M23 23L34 34M11 21L22 11' stroke='%23c5f685' stroke-width='3'/%3E%3C/svg%3E">
+<style>@@STYLE@@</style></head>
+<body id="top">
+<a class="skip" href="#results">Skip to results</a>
+<header><div class="wrap">
+<nav aria-label="Primary"><a class="brand" href="#top"><svg viewBox="0 0 38 38" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="16" cy="16" r="12"/><path d="M24 24L35 35M10 21L22 10M13 10H22V19"/></svg>LQE <span>/</span> Research notebook</a>
+<div class="navlinks"><a href="#results">Results</a><a href="#method">Method</a><a href="#multilingual">Languages</a><a href="#methods">Compare</a><a href="#run">Code</a></div>
+<a class="borderlink" href="@@REPO@@">GitHub ↗</a></nav>
+<div class="hero">
+<div class="intro"><div class="kicker"><i></i> Round 5 &nbsp; / &nbsp; Text + vectors</div>
+<h1>Latent query<br><em>expansion.</em></h1>
+<p><b>Focused</b> was the only method to pass all three main-test criteria. It uses word matches to recover missed documents and returns one vector for the existing index.</p>
+<div class="cta"><a class="btn" href="#demo">See a query change <span>↓</span></a><a href="#results">Explore results →</a></div></div>
+<div class="plot"><div class="kicker">Main test &nbsp; / &nbsp; Five comparisons</div>
+<h2>Recall gain vs DIFF</h2>
+<p>Percentage points with 95% paired intervals</p>
+<div class="datum caption"><span>Method</span><span>Target &gt; 5</span><span>Gain</span><span>Losses</span></div>
+@@PLOT@@
+<div class="plotnote">At most <b>20 queries</b> could lose hits. Joint support gained more recall but missed the limit by two queries.</div>
+</div></div>
+<div class="stats">
+<div><b>+5.581 <small>pp</small></b><span>Recall@15 &nbsp; 53.869 → 59.450%</span></div>
+<div><b>+0.560 <small>pp</small></b><span>Precision@15 &nbsp; 8.977 → 9.537%</span></div>
+<div><b>13 <small>/ 2,029</small></b><span>Queries worse than DIFF · 0.641%</span></div>
+<div><b>0 <small>training steps</small></b><span>Frozen MiniLM · 384 dimensions</span></div>
+</div></div></header>
+<main class="wrap">
+<section id="results">
+<div class="kicker">01 &nbsp; / &nbsp; Measured results</div>
+<div class="heading"><h2>Where did the gain come from?</h2><a class="borderlink" data-csv href="@@EXPORT@@" download="LQE_round_5.csv">Round 5 CSV ↓</a></div>
+<p class="lead"><b>SciFact contributed 91% of the recall increase.</b> All three English test sets improved in recall and precision. Their equally weighted average rose by 5.581 recall points, a 10.36% relative gain.</p>
+<div class="tableframe"><table class="overview"><caption>DIFF → Focused at rank 15. Δ is the change in percentage points.</caption>
+<thead><tr><th>Evaluation</th><th>Queries</th><th>Recall@15</th><th>Δ recall</th><th>Precision@15</th><th>Δ precision</th><th>Wins / losses</th><th>Worse</th></tr></thead>
+<tbody>@@SUMMARY@@</tbody></table></div>
+<div id="findings" class="pair">
+<div><h3>How certain is the gain?</h3><p>Across 20,000 paired resamples, the 95% intervals were <b>+4.216 to +7.021</b> points for recall and <b>+0.401 to +0.734</b> for precision. The observed gain passed five points. The interval includes smaller gains.</p></div>
+<div><h3>Where did it fall short?</h3><p>NFCorpus exceeded 1% losses locally. The stress check had 38 losses, one more than allowed. On the separate SCIDOCS test, recall rose 3.293 points but 4.5% of queries lost hits.</p></div></div>
+<details id="charter"><summary>Encoder, test splits and scoring rules</summary>
+<p><a href="https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2/tree/e8f8c211226b894fcb81acc59f3b34ba3efd5f42">sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 ↗</a> remained frozen. We truncated at 128 tokens, averaged the unmasked token states, then normalized the 384-dimensional vector. The word index could see the full text. The reconstructed reference means match the archived scores within 0.000001 percentage points. The original vectors were unavailable.</p>
+<p>The English BEIR tests have 3,633 NFCorpus, 5,183 SciFact and 8,674 ArguAna documents. For the stress check, we removed seven normalized repeats of main queries and pooled 323 NFCorpus dev and 2,586 train queries, then weighted that pool and 807 SciFact train queries equally. These splits were used only for evaluation. SCIDOCS has 25,657 documents in its own index.</p>
+<p>A positive grade counts as a hit. Recall divides hits by known positives and precision divides hits by 15. We average queries within each corpus, then average the corpus means. We count any reduction in hits as a loss, pooling individual queries. Success requires more than five recall points, no mean precision decline and fewer than 1% losses versus DIFF. The intervals resample query rows within each corpus and are unadjusted for multiple comparisons.</p>
+<p><a href="@@SOURCE@@/JOURNAL.md">Research notebook ↗</a> &nbsp; <a href="@@REPO@@/blob/main/data/round-05/shuffle.csv">Shuffled rows ↗</a> &nbsp; <a href="@@REPO@@/blob/main/data/round-05/clustered.csv">Duplicate-query sensitivity ↗</a></p></details>
+</section>
+<section id="method"><div class="kicker">02 &nbsp; / &nbsp; Winning method</div>
+<div class="heading"><h2>How Focused works</h2><a href="@@SOURCE@@/focused.py">Read focused.py ↗</a></div>
+<p class="lead">A vector can capture the topic and miss a specific name. Focused lets a new document challenge the current list only when it explains several distinctive words. The rule is the same across collections.</p>
+<div class="steps">
+<article><span>01</span><h3>Keep a strong starting set</h3><p>Find MiniLM’s top five by cosine. DIFF uses those hits to rotate the query. Keep the first five DIFF documents in the final 15, even if their order changes.</p></article>
+<article><span>02</span><h3>Count distinct clues</h3><p>Rare stems carry more information than common ones. A challenger must match at least two informative stems and explain at least a quarter of the query’s information.</p></article>
+<article><span>03</span><h3>Make challengers compete</h3><p>Combine 60% word evidence and 40% dense similarity. Give each incumbent a 0.05 advantage. Keep the 15 strongest eligible documents.</p></article>
+<article><span>04</span><h3>Return one vector</h3><p>Find a direction that separates the chosen documents from the rest. Scan the original index to verify the top 15. If separation fails, keep DIFF.</p></article>
+</div>
+<details><summary>Exact formulas, weights and fallback rules</summary>
+<h4>Index once</h4><p>Build posting lists for word stems, character four-grams within words and consecutive stem pairs. No encoder weights change. For a stem in <i>df</i> of <i>N</i> rows, use <code>w = ln((N + 1)/(df + 0.5))</code>. Sum each distinct in-vocabulary stem with <code>w ≥ 1.5</code> once to get query information <i>S</i>.</p>
+<h4>Filter outsiders</h4><p>With <i>n</i> eligible rows after excluding a self-match, keep DIFF if <code>S &lt; 2 ln n</code> or no word matches. A new row needs at least two informative stems and information of at least <code>max(0.75 ln n, 0.25 S)</code>.</p>
+<h4>Score and select</h4><p>BM25 uses <code>k₁ = 1.2</code>, <code>b = 0.6</code> and query frequency weight <code>min(2, √tf)</code>. Divide each lexical channel by its own maximum. The lexical score is 50% stem BM25, 20% matched information, 20% character BM25 and 10% pair BM25. For the dense score mix 70% DIFF cosine and 30% original cosine, subtract the eligible median and divide by the maximum minus that median. Both normalizations guard against a zero denominator.</p>
+<h4>Verify the geometry</h4><p>Let <i>z</i> be DIFF’s vector and <i>t₀</i> the old fifteenth score. Minimize <code>½‖v − z‖² + ½((t − t₀)/0.25)²</code> under linear constraints placing selected scores at least 0.0002 above <i>t</i> and the others at least 0.0002 below it. Solve a restricted problem, add violating rows and recheck the normalized vector. Accept only when the lowest selected score exceeds the best outsider by more than 0.000001. Ten main queries reverted to DIFF.</p>
+<p>There is no angular cap in this study. 178 main queries rotated more than 15°. Reverting those to DIFF reduced the gain to 3.149 points. <a href="@@SOURCE@@/MATH.md">Full derivation ↗</a> &nbsp; <a href="@@REPO@@/blob/main/data/round-05/diagnostics.csv">Cutoff checks ↗</a></p>
+</details>
+<div id="demo" class="demo">
+<div><div class="kicker">Worked example &nbsp; / &nbsp; Synthetic data</div><h3>Can guide 25 enter the top 15?</h3>
+<p>In a gallery of 64 gardening guides, DIFF ranks the guide about orchids, greenhouses and frost at 25. Keep the query vector fixed and vary the words.</p>
+<label for="example">Query text</label><select id="example"></select>
+<p class="small">Recorded runs from <a href="@@SOURCE@@/demo.py">demo.py ↗</a> with constructed vectors. No benchmark text is shown.</p></div>
+<div class="trace" id="trace" aria-live="polite"></div>
+</div>
+</section>
+<section id="multilingual"><div class="kicker">03 &nbsp; / &nbsp; Multilingual transfer</div>
+<div class="heading"><h2>Seven languages, eight test sets</h2><a class="borderlink" data-csv href="@@LANG_CSV@@" download="LQE_multilingual.csv">Multilingual CSV ↓</a></div>
+<p class="lead">Each of the 24,232 questions searches longer passages in its own language. We used a separate Snowball stemmer for each language and kept every retrieval threshold fixed. Both Hindi tests use the same Hindi stemmer.</p>
+<div class="tableframe"><table class="language"><caption>DIFF → Focused at rank 15. Stem Δ compares Focused with and without stemming. All changes are in percentage points.</caption>
+<thead><tr><th>Language</th><th>Queries</th><th>Passages</th><th>Recall@15</th><th>Δ recall</th><th>Precision@15</th><th>Δ precision</th><th>Losses</th><th>Stem Δ recall</th></tr></thead>
+<tbody>@@LANG_ROWS@@</tbody></table></div>
+<div class="pair">
+<div><h3>Did the English rule transfer?</h3><p>Every split gained over five recall points without a precision drop and had fewer than 1% losses. On the seven MTEB splits the mean gains were <b>+16.303 recall points</b> and <b>+1.087 precision points</b>. Of 23,760 questions, 107 lost hits (0.450%). Across all eight tests, 24,219 of 24,232 questions have a single judged answer, so recall and precision usually move together.</p></div>
+<div><h3>Did stemming make the difference?</h3><p>Across all eight tests, switching on stemming changed recall by <b>+0.129 points</b> (95% interval −0.268 to +0.522). Tamil and Arabic benefited most. Spanish and both Hindi tests did better without stemming. The stemmed version had 107 losses against DIFF, compared with 144 without it.</p></div>
+</div>
+<details><summary>Language handling, data sources and limitations</summary>
+<p>For each index, apply Unicode NFKC normalization and case folding, retaining marks attached to letters. Apply the named language’s stemmer to both query and passage tokens for word and word-pair matching. Character features use the original normalized tokens. Numbers and tokens shorter than three characters skip stemming. Missing algorithms raise an error. The comparison run keeps the same tokenizer with stemming switched off.</p>
+<p>The MTEB mean weights seven test splits equally. The eight-split mean also includes a separate conversion of the original Norwegian LTG test. Hindi contributes twice to each mean. We used full question and passage sets without titles. Losses pool individual questions. MLQA languages share underlying questions, which limits the interpretation of pooled confidence intervals. These tests cover same-language retrieval in separate indexes. We did not test translation, language detection or a mixed-language gallery.</p>
+<p>The Norwegian MTEB conversion failed a consistency check. Of 2,048 judgments, 490 referred to absent passages. We excluded that conversion before computing scores. In the separate LTG test, all 472 questions retrieve their original context from 199 distinct passages. This small collection can make rank 15 easier.</p>
+<p>Dataset cards &nbsp; <a href="https://huggingface.co/datasets/mteb/MLQARetrieval">MLQA ↗</a> · <a href="https://huggingface.co/datasets/mteb/IndicQARetrieval">IndicQA ↗</a> · <a href="https://huggingface.co/datasets/mteb/FQuADRetrieval">FQuAD ↗</a> · <a href="https://huggingface.co/datasets/ltg/norquad">NorQuAD (LTG) ↗</a></p></details>
+<div class="links"><a href="@@REPO@@/blob/main/experiments/multilingual/README.md">Multilingual results and setup ↗</a><a href="@@REPO@@/blob/main/experiments/multilingual/analyzer.py">Language code ↗</a><a href="@@REPO@@/blob/main/data/multilingual/mteb.csv">Seven MTEB splits ↗</a><a data-csv href="@@STEM_CSV@@" download="LQE_stemming.csv">Paired stemmer CSV ↓</a></div>
+</section>
+<section id="methods"><div class="kicker">04 &nbsp; / &nbsp; Round 5 explorer</div>
+<div class="heading"><h2>Compare all 17 configurations</h2><a href="vector-only.html#methods">Rounds 1–4 · 39 configurations →</a></div>
+<p class="lead">Select a method for its decision rule, uncertainty, changed sets and code. Six comparison methods were only run on the main and stress collections.</p>
+<div class="controls">
+<label>Evaluation<select id="sample">@@OPTIONS@@</select></label>
+<label>Order by<select id="sort"><option value="method">Study order</option><option value="dR_pp">Recall gain</option><option value="dP_pp">Precision gain</option><option value="loss_pct">Lowest loss rate</option></select></label>
+<label class="check"><input type="checkbox" id="pass"> Meets all three thresholds</label>
+</div>
+<div id="count" aria-live="polite"></div>
+<div class="tableframe"><table class="compare"><thead><tr><th>Method</th><th>Recall@15</th><th>Precision@15</th><th>Δ recall</th><th>Δ precision</th><th>Worse</th><th>Losses</th></tr></thead><tbody id="board"></tbody></table></div>
+<noscript>Use the Round 5 CSV to see every comparison without JavaScript.</noscript>
+<p class="small">Worse is the percentage of queries with fewer judged hits than DIFF. Δ values are percentage points. The selection criterion applies to the main test. Other samples show the same thresholds for comparison.</p>
+</section>
+<section id="run"><div class="kicker">05 &nbsp; / &nbsp; Reproduction</div>
+<div class="heading"><h2>Run the winning method</h2><a href="@@SOURCE@@/README.md">Full setup and results ↗</a></div>
+<p class="lead">The example uses Python, NumPy, SciPy and the system Snowball library. On Debian or Ubuntu, install <code>libstemmer0d</code> first. Run in a fresh Python 3.10 environment.</p>
+<pre><code>git clone https://github.com/ravisankarg/latent-query-expansion.git
+cd latent-query-expansion/experiments/round-05
+python -m pip install numpy==2.2.6 scipy==1.15.3
+python demo.py
+python check_results.py</code></pre>
+<p>For your own gallery, align each text with one unit float32 vector. Build the word index once. Supply the query text and its frozen embedding at search time.</p>
+<pre><code>from focused import Focused
+
+search = Focused(document_vectors, document_texts)
+vector, rows = search.expand(query_vector, query_text)</code></pre>
+<p>Use at least 32 documents with 384 dimensions. The optional <code>omit</code> argument excludes a self-match by row. Exact scans and the extra text index cost compute and memory. Mobile performance has not been measured.</p>
+<details><summary>Search your own text in any of the eight supported languages</summary>
+<p>Save at least 32 document strings in a UTF-8 JSON array. From the repository root, install the <a href="@@REPO@@/blob/main/experiments/README.md#run-focused-on-your-own-text">pinned dependencies</a>. Fetch the encoder once, then search locally.</p>
+<pre><code>python experiments/multilingual/fetch_encoder.py "$HOME/lqe"
+python experiments/search_text.py documents.json --encoder "$HOME/lqe/encoder" --language english --query "How do I protect orchids from frost?"</code></pre>
+<p>Choose English, Arabic, French, German, Hindi, Norwegian, Spanish or Tamil using the lowercase language name. Omit <code>--query</code> to read queries from standard input and reuse the index. Each output includes the DIFF rows, the final 15 rows and cosine scores, and the expanded vector.</p></details>
+<div class="links"><a href="@@REPO@@/blob/main/experiments/search_text.py">Text search CLI ↗</a><a href="@@SOURCE@@/run.sh">Benchmark script ↗</a><a href="@@REPO@@/tree/main/data/round-05">Data and hashes ↗</a><a href="@@SOURCE@@/JOURNAL.md">Research notebook ↗</a><a href="vector-only.html">Vector-only archive →</a></div>
+</section>
+</main>
+<footer><div class="wrap"><b>Latent Query Expansion</b><a href="https://github.com/beir-cellar/beir">BEIR ↗</a><a href="@@REPO@@">GitHub ↗</a><a href="#top">Back to top ↑</a></div></footer>
+<script id="study" type="application/json">@@PAYLOAD@@</script><script>@@SCRIPT@@</script>
+</body></html>

@@ -65,28 +65,6 @@
       }
     }
   },
-  "norquad-norwegian": {
-    "task": "NorQuADRetrieval",
-    "revision": "3960e9daeab87d09d72c5547745e9909cdd75549",
-    "language": "norwegian",
-    "files": {
-      "corpus": {
-        "path": "corpus/test-00000-of-00001.parquet",
-        "size": 163242,
-        "sha256": "87edd118ea5b4e824484588f09bb4a32992dd9dbb4ad8e4e0a6d122aa1d43e9f"
-      },
-      "queries": {
-        "path": "queries/test-00000-of-00001.parquet",
-        "size": 43244,
-        "sha256": "34ab4d923e0d2c562624c213e0a9673d36fe6ec8124bcba600edf3d934a6f541"
-      },
-      "qrels": {
-        "path": "qrels/test-00000-of-00001.parquet",
-        "size": 16679,
-        "sha256": "6d77b0d63b79277ab9a783cc93fedab901728207df81248c964b29b068bcca46"
-      }
-    }
-  },
   "mlqa-arabic": {
     "task": "MLQARetrieval",
     "revision": "cf59ddd8f4aaf39ce1869361e09252698c340945",
@@ -172,6 +150,34 @@
         "path": "spa-spa-qrels/test-00000-of-00001.parquet",
         "size": 65270,
         "sha256": "c6dd4130165506b84320c947d87e78525b5e0634ff6c2ccf06de9a0bf5554098"
+      }
+    }
+  },
+  "norquad-ltg": {
+    "task": "NorQuAD (LTG)",
+    "language": "norwegian",
+    "repo": "ltg/norquad",
+    "revision": "be5b02011e6d8752797e75452732c36a3475b657",
+    "source": {
+      "path": "data/test-00000-of-00001.parquet",
+      "size": 328060,
+      "sha256": "98a53c7e668522932c36a116394751ea631ca06f3252cf0be04ce85d412fc445"
+    },
+    "files": {
+      "corpus": {
+        "path": "norquad-ltg.corpus.parquet",
+        "size": 445678,
+        "sha256": "9e0e2761ca87f0813504bce4ca3d3d914717a6c96b2a38d587b2dc68f02b6d98"
+      },
+      "queries": {
+        "path": "norquad-ltg.queries.parquet",
+        "size": 35060,
+        "sha256": "e4a1cb7c83dc3e7fa696f79a1d1b4e909012cd9b3642f54638b458cb36adbd22"
+      },
+      "qrels": {
+        "path": "norquad-ltg.qrels.parquet",
+        "size": 12145,
+        "sha256": "5b956f115a9c0bddcdb865a9e09294ac23d33ed41a12c0f0217c44e08f0481bf"
       }
     }
   }

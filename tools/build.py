@@ -60,8 +60,11 @@ chunks={'CSS':read('site/style.css'),'JS':read('site/app.js'),'DATA':data,'ROWS'
 page=read('site/template.html')
 for k,v in chunks.items():page=page.replace('@@'+k+'@@',v)
 assert '@@' not in page and page.count('class="boardrow"')==39
-write('docs/index.html',page)
+write('docs/vector-only.html',page)
 Path('docs/LQE_benchmark.csv').write_bytes(export.getvalue().encode())
 intro=read('site/readme-top.md').replace('@@PAGE@@',PAGE)
 write('README.md',intro+'\n'+'\n'.join(markdown)+'\n\n'+read('site/readme-bottom.md'))
 print('Built 39 rows for GitHub, CSV and Pages.')
+
+from round5 import build
+build(URL)

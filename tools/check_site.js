@@ -1,6 +1,6 @@
 // Offline smoke checks for static markup and site logic. No dependencies.
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
-const page=fs.readFileSync('docs/index.html','utf8');
+const page=fs.readFileSync('docs/vector-only.html','utf8');
 const data=page.match(/<script id="payload" type="application\/json">([\s\S]+?)<\/script>/)[1];
 const js=page.match(/<script>([\s\S]+?)<\/script>/)[1];
 const el=()=>({innerHTML:'',value:'',textContent:'',checked:false,scrollIntoView(){},setAttribute(k,v){this[k]=v},focus(){}});
@@ -42,3 +42,62 @@ let s=querySelector('#search');s.value='fisher';s.oninput();assert.equal(count()
 s.value='not an existing method';s.oninput();assert.equal(count().length,0);
 querySelector('#reset').onclick();assert.equal(count().length,13);
 console.log('Passed static checks, 195 detail views, sample and round filters, sorting, search, pagination and CSV equivalence.');
+
+// Round 5 examples, selection, intervals, tested-subset behavior and offline data.
+{
+  const html=fs.readFileSync('docs/index.html','utf8');
+  const body=html.match(/<script id="study" type="application\/json">([\s\S]+?)<\/script>/)[1];
+  const program=html.match(/<script>([\s\S]+?)<\/script>/)[1];
+  const study=JSON.parse(body), ui={};
+  const node=id=>ui[id]||(ui[id]=el());
+  node('study').textContent=body;
+  node('sample').value='main';
+  node('sort').value='method';
+  node('example').value='0';
+  vm.runInNewContext(program, {document:{getElementById:node},location:{protocol:'file:'}});
+  const list=node('board');
+  list.querySelector=()=>el();
+  const names=()=>Array.from(list.innerHTML.matchAll(/data-name="([^"]+)"/g), m=>m[1]);
+  const set=(id,v)=>{node(id).value=v;node(id).onchange()};
+  const click=name=>list.onclick({target:{closest:()=>({querySelector:()=>({dataset:{name}})})}});
+  assert.equal(names().length,17);
+  assert.equal(Object.keys(study.samples).length,10);
+  let total=0;
+  for(const [k,group] of Object.entries(study.results)){
+    set('sample',k);
+    assert.equal(names().length, k==='transfer'?11:17);
+    total+=names().length;
+    for(const method of names()){
+      click(method);
+      assert.ok(list.innerHTML.includes('class="detail"'));
+      assert.ok(!/undefined|NaN|@@/.test(list.innerHTML));
+      click(method);
+      assert.ok(!list.innerHTML.includes('class="detail"'));
+    }
+    for(const field of ['dR_pp','dP_pp','loss_pct']){
+      set('sort',field);
+      const v=names().map(name=>group[name][field]);
+      assert.deepEqual(v,[...v].sort((a,b)=>field==='loss_pct'?a-b:b-a));
+    }
+    node('pass').checked=true;
+    node('pass').onchange();
+    assert.deepEqual(names().sort(),Object.keys(group).filter(n=>group[n].goal).sort());
+    if(k==='main') assert.deepEqual(names(),['Focused']);
+    node('pass').checked=false;
+    node('pass').onchange();
+  }
+  assert.equal(total,164);
+  for(const i of [0,1,2]){
+    set('example',String(i));
+    assert.equal(node('trace').innerHTML.includes('class="new"'),i===0);
+    assert.ok(node('trace').innerHTML.includes(study.demo.runs[i].total.toFixed(3)));
+  }
+  const direct=Array.from(html.matchAll(/data-csv href="data:text\/csv;charset=utf-8;base64,([^"]+)" download="([^"]+)"/g));
+  assert.equal(direct.length,3);
+  for(const [,encoded,name] of direct){
+    assert.deepEqual(Buffer.from(encoded,'base64'),fs.readFileSync('docs/'+name));
+  }
+  assert.equal((html.match(/data-language="/g)||[]).length,8);
+  assert.ok(!html.includes('@@'));
+  console.log('Verified the 164 Round 5 comparisons, all three examples, eight language splits and three CSV files.');
+}

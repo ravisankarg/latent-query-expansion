@@ -1,4 +1,4 @@
-"""Check all ranking receipts before reading the complete MTEB test judgments."""
+"""Check all ranking receipts before reading the complete test judgments."""
 import argparse
 import json
 from pathlib import Path
@@ -40,6 +40,9 @@ def evaluate(work):
         (inputs/'eval'/(ds+'.json')).write_text(json.dumps(gold))
     GROUPS['multilingual'] = [[s] for s in SETS]
     score(inputs, folder, 'multilingual')
+    GROUPS['mteb'] = [[s] for s in SETS if 'source' not in SETS[s]]
+    score(inputs, folder, 'mteb')
+    export['mteb_sha256'] = sha(folder/'mteb.csv')
     export['results_sha256'] = sha(folder/'multilingual.csv')
     (folder/'manifest.json').write_text(json.dumps(export, indent=2)+'\n')
 

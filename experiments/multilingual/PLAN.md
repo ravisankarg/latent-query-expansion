@@ -1,7 +1,15 @@
 # Additional test · Short questions to passages
 
-Freeze this comparison before reading judgments. Use the complete MTEB
-test splits pinned in [sources.json](sources.json). Each question retrieves
+The original plan specified eight MTEB splits. The first scoring attempt
+stopped at the input validity check before any method scores were produced.
+The [excluded Norwegian conversion](excluded.json) had references to absent
+documents. The other seven splits passed the ID checks. Use their equal
+mean as the primary MTEB result. For the eighth test, convert the complete
+original LTG NorQuAD test split by exact context deduplication, retaining all
+472 questions. Report it separately and also show the eight-split mean.
+Keep every ranking rule unchanged and verify the seven existing predictions
+against a fresh rerun. This is an input correction after seeing judgment IDs.
+The definitions below apply to the corrected [sources](sources.json). Each question retrieves
 longer passages in the **same language**. These are separate monolingual
 indexes across several languages. No translations or cross-language lookup.
 

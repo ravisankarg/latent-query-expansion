@@ -1,0 +1,159 @@
+{
+  "policy": {
+    "PLAN.md": "c901f8d48f76540917581e55db24d4a23dcb9d19ce8ccffa580223b210500a92",
+    "sources.json": "3355246b24734e03043259d860986004c4d797f7b56675c8c1b5752001aeca53",
+    "convert_qa.py": "2c7bd46a3e65905c85bc5ec356d08796525964e18077d9f2ce8b648f2e05c30e",
+    "fetch_tests.py": "870aae2a27d108f0292ff995d4e00f5c7f67046a0c7af240bb290f2bd42b6f57",
+    "prepare_tests.py": "544535ea71c528d2a2247ef70f603505e426575b91e88eaa7cb56bb972b09a8b",
+    "analyzer.py": "7ae1421625be68e245d445be9548a5f223c943c838c63ea0d32d41eb3b8989da",
+    "rank_tests.py": "fa261d0a4791b9f7c2daf87df4a21dd6c7424e46230558e83b63cbbee6361c8f",
+    "score_tests.py": "2dc73d758ebd03b48d6c7f4ae51af385064dfec5742e6c856cfc74bb9b0300eb",
+    "../round-01/baseline.py": "8be45ae349a1cca5110a8c212df8bb2845efd4940869609096e59742169bb1cc",
+    "../round-05/vector.py": "ee93ebdcf4dc75ead7c3703f6bae659dc86ceed2a52843791103cbbe112fac60",
+    "../round-05/focused.py": "cbb7b87681d82966aba8d33abd31098056d34ec23510f8d045eea7c79a4fd4ab",
+    "../round-05/terms.py": "4567bc0eb7b8ea3e447d957321e1349b58b5a61036e3d95ca14ab373a0632f7a",
+    "../round-05/snapshot.py": "f08d589479fe68c1e39d9664dff6548a7939536dcee831dcea100cd714eee0a1",
+    "../round-05/policy.py": "d47ecaed0c69748687d2560e4ce5df30d106f28ad6ad2724db47f36663fb39a1",
+    "../round-05/evaluate.py": "e55350372994a7718808246cd3315badb09eb75614cd0959b18c6466fe30c4f4"
+  },
+  "sets": {
+    "indicqa-hindi": {
+      "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "revision": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42",
+      "samples_sha256": "4007451f7892ae85c57fbe8eeed37e2bd862de59c15ad5b1a5d7cbe663d7ea8d",
+      "docs": 261,
+      "queries": 1544,
+      "avg_query_chars": 52.85,
+      "avg_doc_chars": 2550.77,
+      "language": "hindi",
+      "task": "IndicQARetrieval",
+      "verified": {
+        "samples/indicqa-hindi.npz": "4007451f7892ae85c57fbe8eeed37e2bd862de59c15ad5b1a5d7cbe663d7ea8d",
+        "eval/indicqa-hindi_ids.json": "907d6bf990c60cb52a1b91e7bbea7ffc8663afddde44e6f1f60b46c35e424bf0",
+        "release/indicqa-hindi.npz": "bcd9722bcc68c4f57686018269a4b390dbbe4af2c4ffbcc6b11dfe0b544625bf",
+        "release/policy.json": "76b65a4f7a3d974e62321c53af1760316953c4d36ad09c9b83c4e1413efd51ec"
+      }
+    },
+    "indicqa-tamil": {
+      "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "revision": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42",
+      "samples_sha256": "c36ea34927782bddc4684eb7176071f86bbc7251e7b5475fc5705586e1f9e3fb",
+      "docs": 253,
+      "queries": 1803,
+      "avg_query_chars": 54.06,
+      "avg_doc_chars": 2288.26,
+      "language": "tamil",
+      "task": "IndicQARetrieval",
+      "verified": {
+        "samples/indicqa-tamil.npz": "c36ea34927782bddc4684eb7176071f86bbc7251e7b5475fc5705586e1f9e3fb",
+        "eval/indicqa-tamil_ids.json": "f021ba5f5e23e561ef4490cae22741e36c578ef5ac642d4455c4b0f36a5ccf7c",
+        "release/indicqa-tamil.npz": "782f86fe0a9e3d685721cef7a8a213a0eca399d1de70e8b532147c5620603b02",
+        "release/policy.json": "76b65a4f7a3d974e62321c53af1760316953c4d36ad09c9b83c4e1413efd51ec"
+      }
+    },
+    "fquad-french": {
+      "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "revision": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42",
+      "samples_sha256": "0461db8df4594391498b7955688ec96742cbabbb1d36338975a4eb4cbc637efb",
+      "docs": 269,
+      "queries": 400,
+      "avg_query_chars": 58.52,
+      "avg_doc_chars": 871.14,
+      "language": "french",
+      "task": "FQuADRetrieval",
+      "verified": {
+        "samples/fquad-french.npz": "0461db8df4594391498b7955688ec96742cbabbb1d36338975a4eb4cbc637efb",
+        "eval/fquad-french_ids.json": "ca112ebeaae2b23432be7a1de821338b620c88d1f0b5d18cc833142d6a28aec4",
+        "release/fquad-french.npz": "4c5eb09ceae5a761c8d696f13d6264ae5e96c8d658f87fe8082d8b067cccff2c",
+        "release/policy.json": "76b65a4f7a3d974e62321c53af1760316953c4d36ad09c9b83c4e1413efd51ec"
+      }
+    },
+    "mlqa-arabic": {
+      "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "revision": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42",
+      "samples_sha256": "743ef25830c0e9618f04ee0c10adf80c898e278493861bd76b1bcd2303c11ed9",
+      "docs": 4646,
+      "queries": 5333,
+      "avg_query_chars": 41.2,
+      "avg_doc_chars": 698.57,
+      "language": "arabic",
+      "task": "MLQARetrieval",
+      "verified": {
+        "samples/mlqa-arabic.npz": "743ef25830c0e9618f04ee0c10adf80c898e278493861bd76b1bcd2303c11ed9",
+        "eval/mlqa-arabic_ids.json": "fd35c7b98655c5fb557d729acc41f71b71af0727e814100a26821855b969ff29",
+        "release/mlqa-arabic.npz": "eafd3f4b08f61fc4e39adc37a1fc75e5369f7e9e8420ae0fa3574ef6fb603f73",
+        "release/policy.json": "76b65a4f7a3d974e62321c53af1760316953c4d36ad09c9b83c4e1413efd51ec"
+      }
+    },
+    "mlqa-german": {
+      "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "revision": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42",
+      "samples_sha256": "338aaaef56d5c8ab85dc1942d89075a5f545de5b649319fd61926379c11b7d41",
+      "docs": 4053,
+      "queries": 4513,
+      "avg_query_chars": 51.53,
+      "avg_doc_chars": 725.53,
+      "language": "german",
+      "task": "MLQARetrieval",
+      "verified": {
+        "samples/mlqa-german.npz": "338aaaef56d5c8ab85dc1942d89075a5f545de5b649319fd61926379c11b7d41",
+        "eval/mlqa-german_ids.json": "6cc761bf85614e0fee4625e2c45943cee6975a84bf98b6bce87a8df28d74bc5b",
+        "release/mlqa-german.npz": "3121e73563a6c696943bea8e209766d751faa7dd0df286c8a5469c67cac55c13",
+        "release/policy.json": "76b65a4f7a3d974e62321c53af1760316953c4d36ad09c9b83c4e1413efd51ec"
+      }
+    },
+    "mlqa-hindi": {
+      "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "revision": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42",
+      "samples_sha256": "0e44f33b46f542001e439a939411f7a2502d2b88f0c03fa10c9f408be6ea7822",
+      "docs": 4099,
+      "queries": 4916,
+      "avg_query_chars": 47.3,
+      "avg_doc_chars": 761.0,
+      "language": "hindi",
+      "task": "MLQARetrieval",
+      "verified": {
+        "samples/mlqa-hindi.npz": "0e44f33b46f542001e439a939411f7a2502d2b88f0c03fa10c9f408be6ea7822",
+        "eval/mlqa-hindi_ids.json": "ee59edf3de6c236ad8662ba2b5b26c04e91ceaac06b4622597afbbb5f19ce7a5",
+        "release/mlqa-hindi.npz": "70141cf6d16612f37b1e3af04106ea0e37c2541d802008d98a8c03b82020deee",
+        "release/policy.json": "76b65a4f7a3d974e62321c53af1760316953c4d36ad09c9b83c4e1413efd51ec"
+      }
+    },
+    "mlqa-spanish": {
+      "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "revision": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42",
+      "samples_sha256": "6319e10226e1f402fe09c0964328d594ad04030cc254d963c2b9da0453ab027f",
+      "docs": 4761,
+      "queries": 5251,
+      "avg_query_chars": 50.88,
+      "avg_doc_chars": 630.67,
+      "language": "spanish",
+      "task": "MLQARetrieval",
+      "verified": {
+        "samples/mlqa-spanish.npz": "6319e10226e1f402fe09c0964328d594ad04030cc254d963c2b9da0453ab027f",
+        "eval/mlqa-spanish_ids.json": "9ffdf94db6c86af8dc65864e407f027a33cf95b3888374be68380adbc3ed6732",
+        "release/mlqa-spanish.npz": "5e483becad672430665307485b1162787a21cc1817fcdad9df1f6221707fc37d",
+        "release/policy.json": "76b65a4f7a3d974e62321c53af1760316953c4d36ad09c9b83c4e1413efd51ec"
+      }
+    },
+    "norquad-ltg": {
+      "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "revision": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42",
+      "samples_sha256": "32eb40e30e0b82964e2d8cd0dbaf8e2df7fc004ddb16b2f58c80901064139ddc",
+      "docs": 199,
+      "queries": 472,
+      "avg_query_chars": 47.38,
+      "avg_doc_chars": 2132.26,
+      "language": "norwegian",
+      "task": "NorQuAD (LTG)",
+      "verified": {
+        "samples/norquad-ltg.npz": "32eb40e30e0b82964e2d8cd0dbaf8e2df7fc004ddb16b2f58c80901064139ddc",
+        "eval/norquad-ltg_ids.json": "49e31f46174ee3a3d9d8213e97c1c8e33701b318b53adde208c0d328bf93da87",
+        "release/norquad-ltg.npz": "3e5e7d681ade6028ba3579304c23dc5e3d3a3b6de5c14f546d34b78b2b8531bd",
+        "release/policy.json": "76b65a4f7a3d974e62321c53af1760316953c4d36ad09c9b83c4e1413efd51ec"
+      }
+    }
+  },
+  "mteb_sha256": "5b42de21ee45b50e01aa2cac084590836f26ccd2432835fc45f85634e52ca92b",
+  "results_sha256": "0bed32200953a66768a2d7d69df7c36aae5fc7c5491b27623434c1d6dfda5aab"
+}

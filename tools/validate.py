@@ -36,3 +36,11 @@ for series in range(1,5):
         for s,digest in json.loads((p/'locked.json').read_text()).items():
             if not s.startswith('samples/'):assert hashlib.sha256((p/s).read_bytes()).hexdigest()==digest,(p,s)
 print('Validated all 194 measured method/sample rows, main test counts, relative Markdown links and public code hashes.')
+
+# The later releases have separate hash manifests and embedded reference tables.
+import subprocess, sys
+for path in ('round-05/check_results.py','multilingual/check_multilingual.py'):
+    subprocess.run([sys.executable, str(ROOT/'experiments'/path)], check=True)
+for csvname, source in [('LQE_round_5','round-05/results'), ('LQE_multilingual','multilingual/multilingual'),
+                        ('LQE_stemming','multilingual/stemming')]:
+    assert (ROOT/'docs'/(csvname+'.csv')).read_bytes() == (data/(source+'.csv')).read_bytes()

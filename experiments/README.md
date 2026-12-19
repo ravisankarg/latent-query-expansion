@@ -1,5 +1,44 @@
 # Experiment source and reruns
 
+[Round 5](round-05/README.md) has a separate reproduction guide and download script. It permits query and document text, keeps the encoder frozen and exports one exact-search vector. The [multilingual study](multilingual/README.md) tests the same ranking rule with a separate stemmer for each language and an unstemmed control.
+
+## Run Focused on your own text
+
+[search_text.py](search_text.py) accepts one UTF-8 JSON array of at least
+32 nonempty document strings. Preserve the document order. Use a single
+language per run. Start in the **repository root** with Python 3.10 and
+system Snowball (`libstemmer0d` on Debian or Ubuntu).
+
+```bash
+python -m pip install numpy==2.2.6 scipy==1.15.3 torch==2.8.0 transformers==4.56.2 tokenizers==0.22.2 safetensors==0.6.2
+python experiments/multilingual/fetch_encoder.py "$HOME/lqe"
+python experiments/search_text.py documents.json --encoder "$HOME/lqe/encoder" --language english --query "How do I protect orchids from frost?"
+```
+
+Use `english`, `arabic`, `french`, `german`, `hindi`, `norwegian`,
+`spanish` or `tamil`. The download step fetches the pinned model once.
+The search command verifies the files and runs locally. Omit `--query` to
+submit one question per line on standard input. Documents are embedded and
+indexed once per process. Progress goes to standard error. Each result on
+standard output is a JSON object with the following fields.
+
+| Field | Meaning |
+|---|---|
+| `rows` | Final 15 zero-based positions in the source array, in descending cosine order |
+| `cosine` | Scores in the same order |
+| `diff_rows` | Reference DIFF top 15 before lexical evidence |
+| `vector` | Final unit vector with 384 coordinates |
+
+The command checks the returned order by a fresh scan. An application with
+an existing embedding index can call [Focused](round-05/focused.py) or
+[LocalizedFocused](multilingual/analyzer.py) directly and avoid repeating
+document encoding. All queries use the same encoder and decision rule. No
+training data or answer labels are needed.
+
+## Original vector-only runs
+
+The staging instructions below apply to the original vector-only experiments.
+
 Each round has its own ranking code, evaluation scripts, plan and input checksums. The code starts from fixed embeddings. The public source omits document text, embedding arrays, individual queries, judgments and per-query results. **An exact replay requires the original input files.** A separately encoded snapshot supports a new experiment, with potentially different rankings.
 
 | Round | Main question | Ranking entry point | Evaluation |

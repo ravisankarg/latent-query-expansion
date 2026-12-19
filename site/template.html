@@ -1,16 +1,16 @@
 <!doctype html><html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Latent Query Expansion · BEIR research notebook</title>
+<title>Vector-only archive · Latent Query Expansion</title>
 <meta name="description" content="Explore 39 retrieval configurations on frozen 384-dimensional MiniLM embeddings. Compare recall, precision and per-query regressions against DIFF.">
 <meta name="theme-color" content="#0a1e27">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%230b222c'/%3E%3Ccircle cx='17' cy='17' r='11' fill='none' stroke='%23c5f685' stroke-width='3'/%3E%3Cpath d='M23 23L34 34M11 21L22 11' stroke='%23c5f685' stroke-width='3'/%3E%3C/svg%3E">
 <style>@@CSS@@</style></head><body>
 <a class="skip" href="#methods">Skip to results</a>
 <header><div class="wrap">
-<nav aria-label="Primary"><a href="#top" class="brand" id="top"><svg viewBox="0 0 38 38" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="16" cy="16" r="12"/><path d="M24 24L35 35M10 21L22 10M13 10H22V19"/></svg> LQE <span>/</span> Research notebook</a>
-<div class="navlinks"><a href="#charter">Charter</a><a href="#methods">Methods</a><a href="#findings">Findings</a><a href="#next">Next study</a></div><a class="repo" href="@@ROOT@@">GitHub ↗</a></nav>
+<nav aria-label="Primary"><a href="index.html" class="brand" id="top"><svg viewBox="0 0 38 38" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="16" cy="16" r="12"/><path d="M24 24L35 35M10 21L22 10M13 10H22V19"/></svg> LQE <span>/</span> Research notebook</a>
+<div class="navlinks"><a href="#charter">Charter</a><a href="#methods">Methods</a><a href="#findings">Findings</a><a href="#next">Next study</a></div><a class="repo" href="index.html">Round 5 →</a></nav>
 <div class="hero">
-<div class="intro"><div class="eyebrow"><i></i> Four rounds &nbsp; / &nbsp; 17 Dec 2026</div>
+<div class="intro"><div class="eyebrow"><i></i> Vector-only rounds 1–4 &nbsp; / &nbsp; 17 Dec 2026</div>
 <h1>Latent query<br><em>expansion.</em></h1>
 <p>Can a single 384-dimensional query recover more relevant documents without sacrificing precision or making individual searches worse?</p>
 <div class="cta"><a class="btn" href="#methods">Explore 39 configurations <span>↓</span></a><a class="plain" href="@@ROOT@@/tree/main/experiments">View experiments ↗</a></div></div>
@@ -23,6 +23,7 @@
 <div class="strip"><div><b>39</b><span>Configurations</span></div><div><b>17,490</b><span>Documents</span></div><div><b>2,029</b><span>Main queries</span></div><div><b>3,716</b><span>Additional queries</span></div><div><b>0 / 36</b><span>Experiments meeting all goals</span></div></div>
 </div></header>
 <main class="wrap">
+<aside class="context"><b>Round 5 · Separate text and vector study.</b> With query and document text available, Focused gained 5.581 recall points and 0.560 precision points. It lost hits on 13 of 2,029 main queries and 38 of 3,716 stress queries. <a href="index.html">Explore Focused →</a></aside>
 <section id="charter"><div class="kicker">01 &nbsp; / &nbsp; Research charter</div>
 <div class="secthead"><h2>What counts as a win?</h2><a href="@@ROOT@@/blob/main/CHARTER.md">Full protocol ↗</a></div>
 <p class="desc">Use only the current query and existing document embeddings. Return one vector that reproduces the top 15 in an exact scan. All three criteria must hold on real queries.</p>
@@ -59,7 +60,7 @@
 <article><div class="mini">R3 / Sparse components</div><h3>Matching beat the missing-component hypothesis.</h3><p>On 1,416 near-tied triplets, sparse matching favored a missed positive in 63.16% of comparisons. Rewarding missing components reached 54.99%. These are conditional comparisons, separate from Recall@15.</p><a href="@@ROOT@@/tree/main/experiments/round-03">Round 3 code ↗</a></article>
 <article><div class="mini">R4 / Synthetic pairs</div><h3>Recovering a source did not transfer to real search.</h3><p>Mask guarded gained 5.436 points on masked synthetic queries. On BEIR it lost 0.190 recall points and 0.142 precision points. It improved 20 real queries and hurt 50.</p><a href="@@ROOT@@/tree/main/experiments/round-04">Round 4 code ↗</a></article>
 </div></section>
-<section id="next"><div class="proposal"><div><div class="eyebrow"><i></i> Round 5 &nbsp; / &nbsp; Proposed</div><h2>Can one query have several right answers?</h2><p>Train on directions shared by small groups of related documents. Their membership supplies provisional positives. This study has no measured results yet.</p></div>
+<section id="next"><div class="proposal"><div><div class="eyebrow"><i></i> Vector-only study &nbsp; / &nbsp; Proposed</div><h2>Can one query have several right answers?</h2><p>Train on directions shared by small groups of related documents. Their membership supplies provisional positives. This study has no measured results yet.</p></div>
 <ol><li>Hold out near-duplicate groups before creating synthetic queries.</li><li>Compare multi-positive, single-source and shuffled groups under identical conditions.</li><li>Freeze the rules and test on fresh real queries. Report newly found positives and displaced hits by corpus.</li></ol></div>
 </section>
 </main>

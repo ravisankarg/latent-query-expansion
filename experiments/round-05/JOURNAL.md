@@ -207,3 +207,53 @@ distinction matters for deployment. An English word match can help across
 collections while the same threshold exposes different numbers of users
 to worse results. The current evidence supports the main benchmark claim.
 It does not justify a five-point or one-percent guarantee on another index.
+
+## 13. More words can help when a passage is long
+
+The [multilingual follow-up](../multilingual/README.md) asks a short question
+against longer passages in the same language. Each question and passage has
+one embedding from the same frozen MiniLM. Its 128-token input limit can
+hide a useful part of a long passage. The word index can see the rest.
+This is one possible reason for the gains. Isolating truncation would need
+a separate control that also limits lexical matching to the encoder window.
+
+The Norwegian MTEB conversion failed a basic check. Some judgments pointed
+to documents missing from the supplied gallery. Scoring stopped before any
+method comparison. All seven other splits reproduced their earlier rankings
+after the input correction. Together they gained 16.303 recall points and
+1.087 precision points over DIFF. We kept a separate Norwegian result based
+on the original public test questions and their full contexts.
+
+Across those eight tests 3,481 incoming judged hits were absent from both
+MiniLM and DIFF. The method recovered real misses even when the index was
+in another language. The galleries range from 199 to 4,761 passages. The
+largest gain, 29.340 points on Tamil, starts from just 15.530% recall.
+The final 44.870% still misses over half of the judged relevance on average.
+
+## 14. A stemmer changes two decisions
+
+Grouping word forms can turn a missed word into a match. It can also make
+that word more common in the gallery. In the rule above, a common word
+has a smaller weight. A query can therefore gain a match while losing
+enough total information to keep DIFF. Merging distinct meanings can also
+bring in competitors. The experiment measures the combined effect of
+these changes without identifying which one caused an individual loss.
+
+With the same Unicode tokenizer on both sides, language-specific stemming
+raised Tamil recall by 3.439 points and Arabic by 2.953. It reduced recall
+on the two Hindi tests by 4.372 and 1.261 points and on Spanish by 1.904.
+Across all eight, the stemmed policy gained 0.129 points over the unstemmed
+one, with a paired interval from −0.268 to +0.522. The main signal survived
+when stemming was turned off. The stemmed version lost hits against DIFF on
+107 questions, compared with 144 for the unstemmed version. We publish both
+policies and make no test-dependent choice between them.
+
+## 15. Why the precision check is easier on QA
+
+A query with one positive can score a recall of zero or one and a precision
+of zero or 1/15. Then the precision change is exactly the recall change
+divided by 15. In the independent raw-file check, 24,219 of 24,232 questions
+had one positive, 12 had two and one had three. A positive change in both
+means is useful here, but it provides little evidence about how a system
+handles many relevant documents. Keeping the English multi-positive tests
+and the per-question loss counts in view is essential.

@@ -1,0 +1,24 @@
+{
+  "norquad-norwegian": {
+    "task": "NorQuADRetrieval",
+    "revision": "3960e9daeab87d09d72c5547745e9909cdd75549",
+    "language": "norwegian",
+    "files": {
+      "corpus": {
+        "path": "corpus/test-00000-of-00001.parquet",
+        "size": 163242,
+        "sha256": "87edd118ea5b4e824484588f09bb4a32992dd9dbb4ad8e4e0a6d122aa1d43e9f"
+      },
+      "queries": {
+        "path": "queries/test-00000-of-00001.parquet",
+        "size": 43244,
+        "sha256": "34ab4d923e0d2c562624c213e0a9673d36fe6ec8124bcba600edf3d934a6f541"
+      },
+      "qrels": {
+        "path": "qrels/test-00000-of-00001.parquet",
+        "size": 16679,
+        "sha256": "6d77b0d63b79277ab9a783cc93fedab901728207df81248c964b29b068bcca46"
+      }
+    }
+  }
+}
