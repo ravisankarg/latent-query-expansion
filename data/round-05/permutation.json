@@ -1,0 +1,38 @@
+{
+  "nfcorpus": {
+    "queries": 323,
+    "order_changed": 61,
+    "membership_changed": 1,
+    "vector_multiset_changed": 0
+  },
+  "nfcorpus_dev": {
+    "queries": 323,
+    "order_changed": 60,
+    "membership_changed": 0,
+    "vector_multiset_changed": 0
+  },
+  "nfcorpus_train": {
+    "queries": 2586,
+    "order_changed": 462,
+    "membership_changed": 13,
+    "vector_multiset_changed": 0
+  },
+  "scifact": {
+    "queries": 300,
+    "order_changed": 185,
+    "membership_changed": 0,
+    "vector_multiset_changed": 0
+  },
+  "scifact_train": {
+    "queries": 807,
+    "order_changed": 496,
+    "membership_changed": 0,
+    "vector_multiset_changed": 0
+  },
+  "arguana": {
+    "queries": 1406,
+    "order_changed": 220,
+    "membership_changed": 13,
+    "vector_multiset_changed": 0
+  }
+}

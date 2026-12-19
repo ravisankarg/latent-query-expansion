@@ -1,0 +1,3 @@
+group,queries,clusters,recall_low,recall_high,precision_low,precision_high
+main,2029,1921,4.20641626,7.03470443,0.40054522,0.73708608
+stress,3716,3695,7.40290611,10.0803006,0.78642463,1.00970568
